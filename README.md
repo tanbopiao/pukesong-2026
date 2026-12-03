@@ -14,6 +14,7 @@
   示例视频 sample-5s.mp4。现场演示不依赖任何外部CDN，断网可演。
 - `docs/` — 现场演示脚本V1草稿、演示方法论知识库（三轮18篇沉淀）。
 - `ledger/` — 事项台账 goal.md 与全部推进留痕 progress_log（52条）。
+- `video/` — 74秒兜底录屏 karan_demo_final.mp4（1280x720，英文字幕，2.1MB，样板间全流程演示）。
 - `deploy/` — 云端部署脚本（凭据走外部文件，仓内无任何密钥）。
 
 ## 外部在站资产（不在本仓）
@@ -21,7 +22,6 @@
 - 线上样板间：huodouai.com/ras/showroom.html
 - 展位一页纸：huodouai.com/ras/booth-a4.html
 - 证据核验页：huodouai.com/ras/evidence.html
-- 74秒兜底录屏：云端存档
 
 ## 纪律
 
@@ -79,3 +79,4 @@
 | `showroom/vendor/sample-5s.mp4` | `8cd0e9af15f4baaafe9dfe98ace8b886` |
 | `showroom/vendor/yolov8n.onnx` | `e0c24332484ef3bd4e1d624b4d450e14` |
 | `showroom/神兽餐厅数字样板间.html` | `f6dea37da1d8c4c5f7ccb9f27406b7c6` |
+| `video/karan_demo_final.mp4` | `37060445cb78509b3f66216df2a508ff` |
