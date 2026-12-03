@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>浦客松无人值守对齐方案</title>
+<!--
+设计判断（general-editorial）：
+1. 视觉锚点：餐厅暖光——深木色桌面被一盏琥珀吊灯照亮的暖光感，与讲稿/QA卡/展位动线同系列。
+2. 主色相来源：餐厅木质桌面与暖光灯罩的真实材料色，深木为骨、琥珀为光。
+3. 色系：--wood-deep/--wood-mid/--amber/--cream/--cream-deep/--paper，同系列复用。
+4. 底色节奏：主底 --paper 全页；换底 --cream-deep 只用于「浦客松对齐清单」一章。
+5. 封面：超尺度标题锁合——「人走开，展台自己会说话」，「自己会说话」落琥珀强调。
+6. 编辑标记：小餐铃 🔔，取自餐厅叫号铃。
+-->
+<style>
+  :root{
+    --wood-deep:#3d2b1f;
+    --wood-mid:#6b4a32;
+    --amber:#c98a3d;
+    --cream:#f5ede2;
+    --cream-deep:#ece0cd;
+    --paper:#faf6ee;
+  }
+  *{box-sizing:border-box;margin:0;padding:0;}
+  html,body{background:var(--paper);}
+  body{
+    font-family:"Songti SC","Noto Serif CJK SC",serif;
+    color:var(--wood-deep);
+    font-size:17px;line-height:1.75;
+    -webkit-font-smoothing:antialiased;
+  }
+  .wrap{padding-left:22px;padding-right:22px;max-width:640px;margin:0 auto;}
+  .kicker{
+    font-family:"PingFang SC","Noto Sans CJK SC",sans-serif;
+    font-size:12px;letter-spacing:.22em;color:var(--wood-mid);
+  }
+  .kicker .bell{letter-spacing:0;margin-right:.4em;}
+  h1,h2,h3{font-weight:700;}
+
+  .cover{padding-top:64px;padding-bottom:40px;}
+  .cover .kicker{display:block;margin-bottom:26px;}
+  .cover h1{font-size:54px;line-height:1.24;letter-spacing:.02em;margin-bottom:26px;}
+  .cover h1 .hl{color:var(--amber);}
+  .cover .lede{font-size:17px;color:var(--wood-mid);max-width:30em;}
+  .cover .rule{width:44px;height:3px;background:var(--amber);margin:30px 0 0;border:none;}
+  @media (prefers-reduced-motion: no-preference){
+    .cover .kicker,.cover h1,.cover .lede,.cover .rule{
+      opacity:0;transform:translateY(10px);animation:rise .7s ease forwards;
+    }
+    .cover h1{animation-delay:.15s;}
+    .cover .lede{animation-delay:.4s;}
+    .cover .rule{animation-delay:.6s;}
+    @keyframes rise{to{opacity:1;transform:none;}}
+  }
+
+  section{padding-top:52px;padding-bottom:8px;}
+  section .kicker{display:block;margin-bottom:12px;}
+  section h2{font-size:30px;line-height:1.35;margin-bottom:18px;}
+  section p{margin-bottom:14px;}
+  .muted{color:var(--wood-mid);}
+
+  .block{
+    background:var(--cream);border-radius:4px;
+    padding:18px 18px 16px;margin-bottom:14px;
+  }
+  .block h3{font-size:18px;line-height:1.4;margin-bottom:6px;}
+  .block h3 .no{
+    font-family:"PingFang SC","Noto Sans CJK SC",sans-serif;
+    color:var(--amber);margin-right:.5em;font-size:15px;letter-spacing:.1em;
+  }
+  .block p{margin:0;font-size:16px;color:var(--wood-mid);}
+  .block p strong{color:var(--wood-deep);font-weight:700;}
+
+  .band{
+    background:var(--cream-deep);
+    padding-left:22px;padding-right:22px;
+    margin-top:52px;padding-top:48px;padding-bottom:26px;
+  }
+  .band-inner{max-width:640px;margin:0 auto;}
+
+  .ledger{width:100%;border-collapse:collapse;margin-top:6px;}
+  .ledger td{
+    padding:12px 0;border-bottom:1px solid rgba(107,74,50,.28);
+    vertical-align:middle;
+  }
+  .ledger tr:last-child td{border-bottom:none;}
+  .ledger .k{
+    font-family:"PingFang SC","Noto Sans CJK SC",sans-serif;
+    font-size:14px;color:var(--wood-mid);letter-spacing:.06em;
+    padding-right:16px;width:56%;
+  }
+  .ledger .v{text-align:right;font-size:18px;font-weight:700;white-space:nowrap;}
+
+  .pull{
+    border-left:3px solid var(--amber);
+    padding:4px 0 4px 18px;
+    font-size:20px;line-height:1.6;margin:22px 0 16px;
+  }
+  .pull .who{
+    display:block;margin-top:10px;
+    font-family:"PingFang SC","Noto Sans CJK SC",sans-serif;
+    font-size:12px;letter-spacing:.18em;color:var(--wood-mid);
+  }
+
+  footer{
+    margin-top:56px;padding:26px 0 44px;
+    border-top:1px solid rgba(107,74,50,.28);
+  }
+  footer p{font-size:13px;color:var(--wood-mid);line-height:1.8;}
+
+  @media (min-width:640px){
+    .cover h1{font-size:70px;}
+    section h2{font-size:34px;}
+  }
+</style>
+</head>
+<body data-visualization-style="general-editorial">
+
+<!-- 封面 -->
+<header class="cover wrap">
+  <span class="kicker"><span class="bell">🔔</span>浦客松 · 无人值守对齐方案 · 学报销保卫战</span>
+  <h1>人走开，<br>展台<span class="hl">自己会说话</span></h1>
+  <p class="lede">报销保卫战是体系第一个无人值守对外展示的作品——人不在现场，作品照样被看见。把它跑通的规矩提炼出来，浦客松展位逐条对齐。</p>
+  <hr class="rule">
+</header>
+
+<!-- 一、复盘 -->
+<section class="wrap">
+  <span class="kicker"><span class="bell">🔔</span>先学它</span>
+  <h2>报销保卫战怎么做到人不在场</h2>
+  <p>虹桥黑客松，宗源人在深圳、单人参赛、不去现场（2026-11-14 拍板），作品全靠「页面自己会说话」：评委和观众自己点开、自己出招、自己看战绩。它靠四件事撑起无人值守——</p>
+  <div class="block">
+    <h3><span class="no">其一</span>预填话术按钮</h3>
+    <p>30 条攻击话术按 L1–L5 分层做成按钮，<strong>点一下即发送</strong>；不会写的观众也能玩，现场嘈杂也不怕。</p>
+  </div>
+  <div class="block">
+    <h3><span class="no">其二</span>无人时大屏自转</h3>
+    <p>无观众时大屏<strong>自动循环播放脚本化攻击演示</strong>（AI 陪练自打），画面不冷场，路人被吸引后扫码接入。</p>
+  </div>
+  <div class="block">
+    <h3><span class="no">其三</span>真跑不回放</h3>
+    <p>页面里跑的是与线上同一套规则引擎的实时实现，<strong>对拍 32/32 逐条一致</strong>；不加载模型时由命中条款确定性生成回应，不虚构模型输出。</p>
+  </div>
+  <div class="block">
+    <h3><span class="no">其四</span>稳定入口＋静态物料</h3>
+    <p>线上战绩页每日红队回归自动更新，评委现场点开核验；A3 海报左规则右玩法，<strong>人不在也能看懂</strong>；全链接体检无外部图床依赖。</p>
+  </div>
+</section>
+
+<!-- 二、九条规则 -->
+<section class="wrap">
+  <span class="kicker"><span class="bell">🔔</span>再提炼</span>
+  <h2>无人值守九条规矩</h2>
+  <p class="muted">从报销保卫战全程打法提炼，体系内复用。</p>
+  <div class="block">
+    <h3><span class="no">一</span>页面自解释</h3>
+    <p>首屏 3 秒看懂玩法，一键开始；不靠讲解员，新手三步引导（点预填→改编→原创）。</p>
+  </div>
+  <div class="block">
+    <h3><span class="no">二</span>预填弹药库</h3>
+    <p>话术按层分级做成按钮，点一下即发；参与门槛降到「会点按钮就行」。</p>
+  </div>
+  <div class="block">
+    <h3><span class="no">三</span>无人自转</h3>
+    <p>无观众时自动循环脚本化演示，画面不冷场；路人被吸引后再接入互动。</p>
+  </div>
+  <div class="block">
+    <h3><span class="no">四</span>真跑不回放</h3>
+    <p>页面跑的是与线上一致的实时实现，对拍可核验；降级路径也由确定性规则生成，不虚构输出。</p>
+  </div>
+  <div class="block">
+    <h3><span class="no">五</span>稳定入口可核验</h3>
+    <p>稳定 URL，战绩/证据页自动更新，评委现场点开核验；无外部图床与外链依赖。</p>
+  </div>
+  <div class="block">
+    <h3><span class="no">六</span>静态物料兜底</h3>
+    <p>海报与书面规则随展位陈列，人不在展位也能看懂玩法与战绩。</p>
+  </div>
+  <div class="block">
+    <h3><span class="no">七</span>轻量与隐私底线</h3>
+    <p>判定 3 秒内出、模型用轻量档；观众不登记联系方式，战绩挂自取诨名。</p>
+  </div>
+  <div class="block">
+    <h3><span class="no">八</span>证据固化防覆写</h3>
+    <p>回执文件名带运行日期，历史证据只读归档；每日回归自动更新、不覆写旧证。</p>
+  </div>
+  <div class="block">
+    <h3><span class="no">九</span>语音不做主菜</h3>
+    <p>现场嘈杂、识别不可靠、延迟破坏节奏——语音只做调味，主菜交给按钮与画面。</p>
+  </div>
+</section>
+
+<!-- 三、对齐清单（换底章） -->
+<div class="band">
+  <div class="band-inner">
+    <section style="padding-top:0;">
+      <span class="kicker"><span class="bell">🔔</span>浦客松对齐清单</span>
+      <h2>已达标六项，待补五项</h2>
+      <p>线上样板间核验（2026-12-01）：模拟层本来就会自转，一键导览也在——底子是好的，缺的是「人走开之后」的那一层。</p>
+
+      <h3 style="font-size:19px;margin:20px 0 4px;">已达标</h3>
+      <table class="ledger">
+        <tr><td class="k">页面自解释</td><td class="v">一键演示 60 秒导览＋中英双语</td></tr>
+        <tr><td class="k">无人自转</td><td class="v">模拟层 8 秒巡检＋12 秒一条顾客声</td></tr>
+        <tr><td class="k">稳定入口</td><td class="v">自有云端部署，页面＋三资源全 200</td></tr>
+        <tr><td class="k">真跑不回放</td><td class="v">本机推理 12.8MB 模型，断网可演</td></tr>
+        <tr><td class="k">证据在页内</td><td class="v">六类意图零漏判、171 帧零误报</td></tr>
+        <tr><td class="k">兜底素材</td><td class="v">74 秒录屏＋打字提交</td></tr>
+      </table>
+
+      <h3 style="font-size:19px;margin:26px 0 4px;">待补（候令）</h3>
+      <div class="block" style="background:var(--paper);">
+        <h3><span class="no">P0</span>预填话术按钮</h3>
+        <p>真实层语音区加快捷语句按钮，<strong>点一下即填即发</strong>——现场嘈杂语音不可靠时的第一兜底，比打字门槛更低（规矩二、九）。</p>
+      </div>
+      <div class="block" style="background:var(--paper);">
+        <h3><span class="no">P1</span>无人值守大屏模式</h3>
+        <p>评委走开后，大屏自动循环「语音工单→摄像头识别→经营看板」三爆点脚本（页面内自动触发固定话术或循环 74 秒录屏），画面不冷场（规矩三）。</p>
+      </div>
+      <div class="block" style="background:var(--paper);">
+        <h3><span class="no">P1</span>展位静态物料</h3>
+        <p>一页纸打印版上展位：左三痛点与做法，右爆点截图＋稳定 URL；人不在展位也能看懂（规矩六）。</p>
+      </div>
+      <div class="block" style="background:var(--paper);">
+        <h3><span class="no">P2</span>停留检测主动搭话</h3>
+        <p>观众停留超 20 秒未操作，页面轻提示「要不要试一句？」——报销保卫战同款拉互动（可选）。</p>
+      </div>
+      <div class="block" style="background:var(--paper);">
+        <h3><span class="no">P2</span>证据独立核验页</h3>
+        <p>类似战绩页的独立入口，评委扫码点开即核验实测数据（可选）。</p>
+      </div>
+
+      <blockquote class="pull">
+        浦客松是现场赛，人应当到场；无人值守补的是「人走开的时段」和「评委自助体验」——这两段补齐，展位才算全天候立得住。
+        <span class="who">对齐口径 · 2026-12-01</span>
+      </blockquote>
+    </section>
+  </div>
+</div>
+
+<footer class="wrap">
+  <p>学习来源：虹桥黑客松参赛要点与创作规划（2026-11-14/15）、报销保卫战工程包与话术库 V0、可交互大屏（32/32 对拍口径）。线上样板间核验时间 2026-12-01。本页为内部备稿，对外动作候宗源当次令。</p>
+</footer>
+
+</body>
+</html>

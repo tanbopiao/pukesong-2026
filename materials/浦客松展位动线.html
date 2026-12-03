@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>浦客松展位动线</title>
+<!--
+设计判断（general-editorial）：
+1. 视觉锚点：餐厅暖光——深木色桌面被一盏琥珀吊灯照亮的暖光感，全页只服务这一个锚点。
+2. 主色相来源：取自餐厅木质桌面与暖光灯罩的真实材料色，深木色为骨、琥珀为光。
+3. 色系：--wood-deep（深木，正文与标题）、--wood-mid（中木，次级说明）、--amber（琥珀，强调与细线）、--cream/--cream-deep/--paper（暖纸三级明度，底色）。
+4. 底色节奏：主底 --paper（最亮暖纸）用于全页；换底 --cream-deep（相邻一档深暖纸）只用于「爆点设计」一章，全页最多两种底色。
+5. 封面：超尺度标题锁合——「展台即舞台，观众成主角」两行大字即主视觉，「主角」二字落琥珀强调；开场句紧随其后，无图。
+6. 编辑标记：小餐铃 🔔，取自餐厅叫号铃，贯穿眉标行。
+-->
+<style>
+  :root{
+    --wood-deep:#3d2b1f;
+    --wood-mid:#6b4a32;
+    --amber:#c98a3d;
+    --cream:#f5ede2;
+    --cream-deep:#ece0cd;
+    --paper:#faf6ee;
+  }
+  *{box-sizing:border-box;margin:0;padding:0;}
+  html,body{background:var(--paper);}
+  body{
+    font-family:"Songti SC","Noto Serif CJK SC",serif;
+    color:var(--wood-deep);
+    font-size:17px;
+    line-height:1.75;
+    -webkit-font-smoothing:antialiased;
+  }
+  .wrap{padding-left:22px;padding-right:22px;max-width:640px;margin:0 auto;}
+  .kicker{
+    font-family:"PingFang SC","Noto Sans CJK SC",sans-serif;
+    font-size:12px;letter-spacing:.22em;color:var(--wood-mid);
+  }
+  .kicker .bell{letter-spacing:0;margin-right:.4em;}
+  h1,h2,h3{font-weight:700;}
+
+  /* 封面：超尺度标题锁合 */
+  .cover{padding-top:64px;padding-bottom:40px;}
+  .cover .kicker{display:block;margin-bottom:26px;}
+  .cover h1{
+    font-size:58px;line-height:1.22;letter-spacing:.02em;
+    margin-bottom:26px;
+  }
+  .cover h1 .hl{color:var(--amber);}
+  .cover .lede{
+    font-size:17px;color:var(--wood-mid);max-width:30em;
+  }
+  .cover .rule{
+    width:44px;height:3px;background:var(--amber);
+    margin:30px 0 0;border:none;
+  }
+  @media (prefers-reduced-motion: no-preference){
+    .cover .kicker,.cover h1,.cover .lede,.cover .rule{
+      opacity:0;transform:translateY(10px);
+      animation:rise .7s ease forwards;
+    }
+    .cover h1{animation-delay:.15s;}
+    .cover .lede{animation-delay:.4s;}
+    .cover .rule{animation-delay:.6s;}
+    @keyframes rise{to{opacity:1;transform:none;}}
+  }
+
+  /* 章节标题：眉标在上、主标题在下 */
+  section{padding-top:52px;padding-bottom:8px;}
+  section .kicker{display:block;margin-bottom:12px;}
+  section h2{font-size:30px;line-height:1.35;margin-bottom:18px;}
+  section p{margin-bottom:14px;}
+  .muted{color:var(--wood-mid);}
+
+  /* 浅底条目块 */
+  .block{
+    background:var(--cream);
+    border-radius:4px;
+    padding:18px 18px 16px;
+    margin-bottom:14px;
+  }
+  .block h3{
+    font-size:18px;line-height:1.4;margin-bottom:6px;
+  }
+  .block h3 .no{
+    font-family:"PingFang SC","Noto Sans CJK SC",sans-serif;
+    color:var(--amber);margin-right:.5em;font-size:15px;letter-spacing:.1em;
+  }
+  .block p{margin:0;font-size:16px;color:var(--wood-mid);}
+  .block p strong{color:var(--wood-deep);font-weight:700;}
+
+  /* 换底章：全宽铺第二底色，文字边距写在同一元素 */
+  .band{
+    background:var(--cream-deep);
+    padding-left:22px;padding-right:22px;
+    margin-top:52px;padding-top:48px;padding-bottom:26px;
+  }
+  .band-inner{max-width:640px;margin:0 auto;}
+
+  /* 细线对照表 */
+  .ledger{width:100%;border-collapse:collapse;margin-top:6px;}
+  .ledger td{
+    padding:12px 0;border-bottom:1px solid rgba(107,74,50,.28);
+    vertical-align:middle;
+  }
+  .ledger tr:last-child td{border-bottom:none;}
+  .ledger .k{
+    font-family:"PingFang SC","Noto Sans CJK SC",sans-serif;
+    font-size:14px;color:var(--wood-mid);letter-spacing:.06em;
+    padding-right:16px;width:58%;
+  }
+  .ledger .v{
+    text-align:right;font-size:20px;font-weight:700;
+    color:var(--wood-deep);white-space:nowrap;
+  }
+  .ledger .v small{font-size:14px;font-weight:400;color:var(--wood-mid);}
+
+  /* 引语 */
+  .pull{
+    border-left:3px solid var(--amber);
+    padding:4px 0 4px 18px;
+    font-size:20px;line-height:1.6;margin:22px 0 16px;
+  }
+  .pull .who{
+    display:block;margin-top:10px;
+    font-family:"PingFang SC","Noto Sans CJK SC",sans-serif;
+    font-size:12px;letter-spacing:.18em;color:var(--wood-mid);
+  }
+
+  /* 尾注 */
+  footer{
+    margin-top:56px;padding:26px 0 44px;
+    border-top:1px solid rgba(107,74,50,.28);
+  }
+  footer p{font-size:13px;color:var(--wood-mid);line-height:1.8;}
+
+  @media (min-width:640px){
+    .cover h1{font-size:76px;}
+    section h2{font-size:34px;}
+  }
+</style>
+</head>
+<body data-visualization-style="general-editorial">
+
+<!-- 封面 -->
+<header class="cover wrap">
+  <span class="kicker"><span class="bell">🔔</span>浦客松 · 2026-12-13 苏州 · 展位动线设计</span>
+  <h1>展台即舞台，<br>观众成<span class="hl">主角</span></h1>
+  <p class="lede">观众平均停留不超 3 分钟，前 30 秒决定去留——动线分三层，每层只做一件事，让观众自己往前走。</p>
+  <hr class="rule">
+</header>
+
+<!-- 一、动线总览 -->
+<section class="wrap">
+  <span class="kicker"><span class="bell">🔔</span>动线总览</span>
+  <h2>三层各管一件事</h2>
+  <p class="muted">入口抓眼球，体验动手，深谈合作；不设讲解员拦截，观众顺着光走。</p>
+
+  <div class="block">
+    <h3><span class="no">第一层</span>入口区 · 抓眼球</h3>
+    <p>一眼看清「AI 在管餐厅」：大屏放经营看板＋识别画面，标题 60pt 起，三秒看懂；<strong>前 30 秒决定去留</strong>，入口不放长文案。大屏无人时开「🤖 无人值守模式」自转抓眼球——语句自动上墙＋识别画面自己跑；有人靠近点一下屏幕即停，交还评委。</p>
+  </div>
+  <div class="block">
+    <h3><span class="no">第二层</span>体验区 · 动手</h3>
+    <p>评委亲手触发爆点：说一句话→识别→<strong>工单上墙</strong>；摄像头对准桌面→<strong>实时识别进事件流</strong>。展台上放固定话术卡，评委照着念即可。</p>
+  </div>
+  <div class="block">
+    <h3><span class="no">第三层</span>深度交流区 · 谈合作</h3>
+    <p>聊落地路径：不卖一台设备，输出可复制、可进化的 AI 经营感知能力；留<strong>稳定 URL 入口</strong>，赛后仍可复看。</p>
+  </div>
+</section>
+
+<!-- 二、爆点设计（换底章） -->
+<div class="band">
+  <div class="band-inner">
+    <section style="padding-top:0;">
+      <span class="kicker"><span class="bell">🔔</span>爆点设计</span>
+      <h2>让评委亲手按下爆点</h2>
+      <p>每场演示只设计一个可被记住的爆点，本项目的天然爆点有两个，都让评委自己动手：</p>
+      <div class="block" style="background:var(--paper);">
+        <h3>爆点一 · 一句话变工单</h3>
+        <p>评委现场说一句话→语音识别→自动生成工单上墙。全程十秒内完成，围观者看得见。</p>
+      </div>
+      <div class="block" style="background:var(--paper);">
+        <h3>爆点二 · 摄像头看桌面</h3>
+        <p>摄像头对准桌面→实时识别进事件流。识别结果与经营看板联动，画面自己会说话。</p>
+      </div>
+      <div class="block" style="background:var(--paper);">
+        <h3>爆点三 · 大屏自己会营业</h3>
+        <p>无人值守模式：无人时自动循环演示，触碰即停。已实测连跑 11 分半、57 条语句循环零中断，工单板全程稳定。</p>
+      </div>
+      <p class="muted">互动感优先：让评委亲手触发，比讲解十页 PPT 有效。</p>
+    </section>
+  </div>
+</div>
+
+<!-- 三、视觉规范 -->
+<section class="wrap">
+  <span class="kicker"><span class="bell">🔔</span>视觉与物料</span>
+  <h2>深底白字，一页一事</h2>
+  <p class="muted">大字号、留白、少文字；能用大数字表达的不写长句。</p>
+  <table class="ledger">
+    <tr><td class="k">标题字号</td><td class="v">60pt <small>起</small></td></tr>
+    <tr><td class="k">重点数据</td><td class="v">80–100pt</td></tr>
+    <tr><td class="k">正文字号</td><td class="v">≥24pt</td></tr>
+    <tr><td class="k">配色</td><td class="v">深底白字＋单一高亮色</td></tr>
+    <tr><td class="k">每页信息点</td><td class="v">只放一个</td></tr>
+    <tr><td class="k">入口形式</td><td class="v">稳定URL<small>，不用会失效的二维码</small></td></tr>
+  </table>
+</section>
+
+<!-- 四、翻车预防 -->
+<section class="wrap">
+  <span class="kicker"><span class="bell">🔔</span>翻车预防</span>
+  <h2>双路径是标配，不是丢人事</h2>
+  <p class="muted">现场约三成演示出过事故；故障时微笑切预案。</p>
+
+  <div class="block">
+    <h3>断网</h3>
+    <p>浏览器本地 12.8MB 模型兜底（离线演示包已部署自有云端）＋手机热点备用。</p>
+  </div>
+  <div class="block">
+    <h3>识别失败 / 限流</h3>
+    <p>预存真实响应标注回放；超时走降级路径，不现场硬等。</p>
+  </div>
+  <div class="block">
+    <h3>演示素材</h3>
+    <p>74 秒录屏兜底已有；音频预录备份；输入文本预存剪贴板。</p>
+  </div>
+  <div class="block">
+    <h3>无人值守挂屏</h3>
+    <p>已通过 10 分钟长跑压测：连跑 11 分半零中断、工单板稳定不撑爆、内存平稳无泄漏。挂屏多久不穿帮，人来了触碰即停。</p>
+  </div>
+  <div class="block">
+    <h3>演示前检查</h3>
+    <p>关自动播放、关自动锁屏，防误触翻页；演示数据全部脱敏。</p>
+  </div>
+</section>
+
+<!-- 五、收尾纪律 -->
+<section class="wrap" style="padding-bottom:0;">
+  <span class="kicker"><span class="bell">🔔</span>收尾纪律</span>
+  <h2>说一次「要什么」，就停</h2>
+  <blockquote class="pull">
+    收尾只说一次要什么——扫码体验、留资、约试点，说完即停。
+    <span class="who">不道歉 · 不拖尾 · 不搞「随时欢迎交流」式软收尾</span>
+  </blockquote>
+</section>
+
+<footer class="wrap">
+  <p>口径来源：浦客松现场演示方法论（2026-11-30，三轮全网检索 18 篇提炼，knowledge.md 第二节、第三节、第六节）。本页已定稿（2026-12-02 宗源令「展位动线定稿」），含无人值守三处更新；对外发布与提交仍候宗源当次令。</p>
+</footer>
+
+</body>
+</html>

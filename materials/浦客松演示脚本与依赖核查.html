@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>浦客松现场演示脚本 V1.1</title>
+<!--
+设计判断：
+1. 视觉锚点：学术特刊式学习页（编号模块+流程链），浅底刊头立题。
+2. 主色相来源：演示链路与网络依赖核查主题，选「海盐椰奶」套（蓝主绿辅，冷白底）。
+3. 色系与底色：--bg=#F3F7F9 冷向浅底；蓝=链路/步骤，绿=可救回/通过，暖红=注意。
+4. 阅读问题：90秒现场怎么演、哪些环节依赖网络、断网话术是否站得住。
+5. 结构选型：主结构=流程链（90秒时间轴）+编号模块（依赖核查），其余辅助。
+6. 示意角色：不用图片；时序用流程链，依赖结论用细线对照表，风险用注意条。
+-->
+<style>
+:root{
+  --bg:#F3F7F9; --ink:#1E2F36; --ink-soft:#5A6E77;
+  --accent:#5E9EDE; --accent-2:#468E76;
+  --line:#D5E0E6; --warn:#C4553B; --good:#3E7D5C;
+  --soft:#E9F1F5;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{
+  background:var(--bg); color:var(--ink);
+  font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+  font-size:16px; line-height:1.7; padding:0 0 56px;
+}
+.wrap{max-width:720px;margin:0 auto;padding:0 22px}
+.kicker{display:flex;justify-content:space-between;align-items:baseline;
+  padding:18px 0 10px;border-bottom:1px solid var(--line);
+  font-size:13px;color:var(--ink-soft);letter-spacing:.12em}
+.kicker b{color:var(--accent);font-weight:600;letter-spacing:.18em}
+h1{font-size:30px;line-height:1.3;margin:26px 0 8px;font-weight:700}
+.sub{color:var(--ink-soft);font-size:15px;margin-bottom:26px}
+.sub strong{color:var(--warn);font-weight:600}
+h2{font-size:20px;margin:44px 0 6px;font-weight:700}
+h2 .no{color:var(--accent);font-family:ui-monospace,Menlo,Consolas,monospace;
+  font-size:15px;margin-right:8px;font-weight:600}
+.lede{color:var(--ink-soft);font-size:14px;margin-bottom:18px}
+/* 流程链：90秒时间轴 */
+.timeline{margin:22px 0 8px}
+.tl-item{display:flex;gap:14px;padding:0 0 18px;position:relative}
+.tl-item::before{content:"";position:absolute;left:44px;top:34px;bottom:0;
+  width:2px;background:var(--line)}
+.tl-item:last-child::before{display:none}
+.tl-time{flex:0 0 88px;text-align:right;font-family:ui-monospace,Menlo,Consolas,monospace;
+  font-size:13px;color:var(--accent);font-weight:600;padding-top:3px}
+.tl-dot{flex:0 0 14px;width:14px;height:14px;border-radius:50%;
+  background:var(--accent);margin-top:6px;position:relative;z-index:1}
+.tl-item.hot .tl-dot{background:var(--warn)}
+.tl-body{flex:1;min-width:0}
+.tl-body h3{font-size:16px;font-weight:600;margin-bottom:3px}
+.tl-body p{font-size:14px;color:var(--ink-soft)}
+.tl-body .say{display:block;margin-top:6px;padding:8px 12px;background:var(--soft);
+  border-left:3px solid var(--accent);font-size:14px;border-radius:0 4px 4px 0}
+.tl-item.hot .tl-body .say{border-left-color:var(--warn)}
+.tag{display:inline-block;font-size:12px;color:#fff;background:var(--accent-2);
+  border-radius:3px;padding:1px 7px;margin-left:6px;vertical-align:1px}
+.tag.warn{background:var(--warn)}
+/* 细线对照表 */
+table{width:100%;border-collapse:collapse;margin:14px 0 8px;font-size:14px}
+th{ text-align:left;font-weight:600;color:var(--ink-soft);font-size:13px;
+  padding:8px 10px;border-bottom:2px solid var(--line)}
+td{padding:10px;border-bottom:1px solid var(--line);vertical-align:top}
+td code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:12.5px;
+  background:var(--soft);padding:1px 5px;border-radius:3px}
+.ok{color:var(--good);font-weight:600}
+.no2{color:var(--warn);font-weight:600}
+.cond{color:var(--accent);font-weight:600}
+.tablewrap{overflow-x:auto}
+/* 注意条 / 优势条 */
+.note{margin:16px 0;padding:12px 16px;border-left:4px solid var(--warn);
+  background:#FBF1EE;border-radius:0 6px 6px 0;font-size:14px}
+.note b{color:var(--warn)}
+.goodbar{margin:16px 0;padding:12px 16px;border-left:4px solid var(--accent-2);
+  background:#EEF5F0;border-radius:0 6px 6px 0;font-size:14px}
+.goodbar b{color:var(--good)}
+/* 编号清单 */
+.checklist{list-style:none;margin:12px 0}
+.checklist li{display:flex;gap:10px;padding:9px 0;border-bottom:1px dashed var(--line);font-size:14.5px}
+.checklist li:last-child{border-bottom:none}
+.checklist .box{flex:0 0 16px;width:16px;height:16px;border:2px solid var(--accent);
+  border-radius:3px;margin-top:4px}
+.checklist b{font-weight:600}
+footer{margin-top:48px;padding-top:16px;border-top:1px solid var(--line);
+  font-size:12.5px;color:var(--ink-soft)}
+@media (max-width:480px){
+  h1{font-size:25px}
+  .tl-time{flex-basis:70px;font-size:12px}
+  .tl-item::before{left:34px}
+}
+</style>
+</head>
+<body data-visualization-style="knowledge-technology">
+<div class="wrap">
+  <div class="kicker"><b>浦客松 · 参赛展示</b><span>2026-12-02 · V1.2 候宗源过目</span></div>
+
+  <h1>90秒现场演示脚本，与一次依赖核查的结论</h1>
+  <p class="sub">脚本按方法论写死三爆点顺序：<strong>语音 → 工单 → 摄像头 → 断网收尾</strong>。本轮对线上样板间做了逐环节依赖核查：「断网可演」成立，但有前提——模型必须提前加载完成，语音爆点必须放在断网之前。</p>
+
+  <h2><span class="no">01</span>90秒脚本正文</h2>
+  <p class="lede">开场不报公司名、不放logo，直接从痛点瞬间切入；现场输入只用预演过的固定话术。</p>
+  <div class="timeline">
+    <div class="tl-item">
+      <div class="tl-time">0–8秒</div><div class="tl-dot"></div>
+      <div class="tl-body"><h3>痛点开场</h3>
+        <span class="say">一家餐厅，晚高峰后厨缺人、前厅催单、老板两头盯不过来——问题不是没人，是没人看得见。</span>
+        <p>画面：样板间首页，一键导览启动。8秒内让陌生人看懂在演什么。</p>
+      </div>
+    </div>
+    <div class="tl-item hot">
+      <div class="tl-time">8–45秒</div><div class="tl-dot"></div>
+      <div class="tl-body"><h3>爆点一 + 二：语音到工单<span class="tag warn">最依赖网络</span></h3>
+        <span class="say">所以我们先把餐厅开在网页里，接上真话筒、真摄像头就能跑。</span>
+        <p>请评委念固定话术「3号桌客人反映菜里有异物，请尽快处理」→ 现场语音识别 → 自动生成工单上墙。识别失败或超时，微笑切打字提交兜底，不停顿解释。</p>
+      </div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-time">45–70秒</div><div class="tl-dot"></div>
+      <div class="tl-body"><h3>爆点三：摄像头实时识别<span class="tag">证据段</span></h3>
+        <span class="say">六类经营意图零漏判，171帧街景零误报；12.8MB的模型跑在浏览器本地，不依赖云端。</span>
+        <p>摄像头对准桌面，实时识别进事件流。证据只用样板间实测数据，不说「我觉得」。</p>
+      </div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-time">70–90秒</div><div class="tl-dot"></div>
+      <div class="tl-body"><h3>断网收尾<span class="tag">前提：模型已提前加载</span></h3>
+        <span class="say">我们不卖一台设备，输出的是可复制、可进化的AI经营感知能力。落地，只差一间店。</span>
+        <p>操作序列：确认模型加载完成 → 现场断网 → 摄像头识别继续出结果 → 查看刚才的工单仍在。说一次要什么就停，不道歉、不拖尾。</p>
+      </div>
+    </div>
+  </div>
+  <p class="lede">60秒压缩版：0–8痛点 → 8–35语音到工单 → 35–55摄像头+数据 → 55–60断网收束。</p>
+
+  <h2><span class="no">02</span>依赖核查结论（本轮实测线上样板间）</h2>
+  <p class="lede">对 huodouai.com/ras/showroom.html（V2.9）逐环节盘点外部依赖，这是「断网可演」话术的底。</p>
+  <div class="tablewrap">
+  <table>
+    <tr><th>环节</th><th>实际依赖</th><th>断网可用性</th><th>现场对策</th></tr>
+    <tr><td>AI识别运行时</td><td><code>onnxruntime-web</code> 走 jsDelivr CDN</td><td class="cond">首次加载需网络</td><td>到场先开页、先加载</td></tr>
+    <tr><td>识别模型 12.8MB</td><td>hf-mirror.com 外链</td><td class="cond">首次加载需网络</td><td>加载完成后断网，推理在本机</td></tr>
+    <tr><td>现场语音识别</td><td>浏览器内置 SpeechRecognition（Chrome 走厂商云端）</td><td class="no2">断网不可用</td><td>打字提交兜底；语音爆点放断网前</td></tr>
+    <tr><td>示例视频</td><td>主源 samplelib 外链</td><td class="ok">自动回退内嵌0.4MB本地视频</td><td>无需干预</td></tr>
+    <tr><td>工单上云</td><td>写 huodouai.com 云端事件流</td><td class="cond">断网留本地（近20条）</td><td>断网段只演示已生成工单</td></tr>
+  </table>
+  </div>
+  <div class="goodbar"><b>总结论：</b>「断网可演」话术成立，前提是模型提前加载完成；语音识别是全链路中最依赖网络的环节，必须排在断网演示之前——V1.1 已据此调整时序。</div>
+  <div class="note"><b>一处如实表述的边界：</b>断网期间生成的工单，页面代码只有本地留存、未见自动补传云端的逻辑。断网段的话术说「本地已留存」，不宣称「已上云」。</div>
+
+  <h2><span class="no">03</span>翻车预案卡（演示机随行）</h2>
+  <ul class="checklist">
+    <li><span class="box"></span><span><b>到场自检四步：</b>开页面 → 等模型加载完成提示 → 语音试一句 → 热点备用就位。</span></li>
+    <li><span class="box"></span><span><b>演示机必须是完整版 Chrome：</b>开源 Chromium 缺视频解码器，示例视频黑屏连带识别无帧可抓；完整版 Chrome 无此问题。到场第一件事播一遍示例视频确认画面。</span></li>
+    <li><span class="box"></span><span><b>首次开识别要等模型加载：</b>首次开启现场拉 12.8MB 模型，实测约 40 秒。到场先点一次识别把模型喂好，正式演示秒开；加载失败切74秒录屏兜底。</span></li>
+    <li><span class="box"></span><span><b>话术只用预存六条：</b>意图词表按预存话术校准过，即兴造句可能打标偏差。评委只念预存话术，不即兴。</span></li>
+    <li><span class="box"></span><span><b>导览和手动爆点不能同时开：</b>导览会自动点示例视频和识别，叠加手动操作会打架。导览点到第1步就收掉，再手动走爆点。</span></li>
+    <li><span class="box"></span><span><b>无人值守交还后视频还在播：</b>触碰即停只停语句循环，画面继续播——「有人接管、画面不断」，不用重开；想停点一下「停止示例视频」，想重开先停再开。按钮状态已修复，所见即所得。</span></li>
+    <li><span class="box"></span><span><b>无人值守可长时间挂屏：</b>实测连跑11分半、57条语句零中断，工单板稳定，挂屏多久不穿帮。</span></li>
+    <li><span class="box"></span><span><b>语音识别失败：</b>页面自带打字提交兜底（预存话术剪贴板）；第二层兜底为预录音频+预存结果回放。</span></li>
+    <li><span class="box"></span><span><b>模型加载失败：</b>切74秒录屏兜底。</span></li>
+    <li><span class="box"></span><span><b>示例视频外链失效：</b>页面自动回退内嵌本地视频，无需干预。</span></li>
+    <li><span class="box"></span><span><b>演示前：</b>关自动播放、关自动锁屏；投影24号字以上、避免浅色底；演示数据脱敏。</span></li>
+  </ul>
+
+  <h2><span class="no">04</span>候宗源裁示与后续</h2>
+  <ul class="checklist">
+    <li><span class="box"></span><span><b>离线演示包（候选改进）：</b>把运行时与模型文件本地化、页面改本地路径，彻底消除 CDN 依赖，工作量约半天。点头即开工。</span></li>
+    <li><span class="box"></span><span><b>下一步按序列：</b>四段式讲稿+六页主线一页纸 → Q&amp;A备战卡 → 展位动线设计。</span></li>
+    <li><span class="box"></span><span><b>等待节点：</b>录取通知 2026-12-06 前后看群通知；群内 OpenDev 算力口径待确认。</span></li>
+  </ul>
+
+  <footer>依据：现场演示方法论（2026-11-30，三轮18篇学习汇总）+ 线上样板间依赖核查（2026-12-01 实测）+ 排练第1–4轮与无人值守压测（2026-12-01/02 实测）。V1.2：预案卡补齐排练新增条目与无人值守交还口径。完整脚本见项目文档《浦客松现场演示脚本V1草稿.md》。</footer>
+</div>
+</body>
+</html>

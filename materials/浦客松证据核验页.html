@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>神兽餐厅 · 实测证据核验</title>
+<style>
+  :root{
+    --wood-deep:#3d2b1f; --wood-mid:#6b4a32; --amber:#c98a3d;
+    --cream:#f5ede2; --paper:#faf6ee;
+  }
+  *{box-sizing:border-box;margin:0;padding:0;}
+  body{
+    background:var(--paper);color:var(--wood-deep);
+    font-family:"Songti SC","Noto Serif CJK SC",serif;
+    font-size:16px;line-height:1.75;
+    -webkit-font-smoothing:antialiased;
+  }
+  .wrap{max-width:640px;margin:0 auto;padding:44px 22px 48px;}
+  .kicker{
+    font-family:"PingFang SC","Noto Sans CJK SC",sans-serif;
+    font-size:12px;letter-spacing:.22em;color:var(--wood-mid);
+  }
+  h1{font-size:32px;line-height:1.3;margin:12px 0 10px;}
+  .lede{color:var(--wood-mid);margin-bottom:26px;}
+  .ev{
+    background:var(--cream);border-radius:4px;
+    padding:16px 18px;margin-bottom:12px;
+  }
+  .ev h2{font-size:17px;margin-bottom:5px;}
+  .ev h2 .ok{
+    font-family:"PingFang SC","Noto Sans CJK SC",sans-serif;
+    font-size:11px;color:#fff;background:var(--amber);border-radius:99px;
+    padding:2px 9px;margin-left:8px;vertical-align:2px;letter-spacing:.08em;
+  }
+  .ev p{font-size:14px;color:var(--wood-mid);}
+  .ev p b{color:var(--wood-deep);}
+  .entry{
+    background:var(--wood-deep);color:#fff;border-radius:8px;
+    padding:18px 20px;margin-top:24px;
+  }
+  .entry .kicker{color:rgba(255,255,255,.7);display:block;margin-bottom:6px;}
+  .entry a{color:#fff;font-size:17px;font-weight:700;word-break:break-all;}
+  .entry p{font-size:12.5px;color:rgba(255,255,255,.75);margin-top:8px;}
+  footer{margin-top:26px;font-size:12.5px;color:var(--wood-mid);line-height:1.8;}
+</style>
+</head>
+<body data-visualization-style="general-editorial">
+<div class="wrap">
+  <span class="kicker">🔔 神兽餐厅 · 数字样板间 · 实测证据核验</span>
+  <h1>证据页：每一条都可点开复看</h1>
+  <p class="lede">本页汇总样板间全部实测口径与核验方式，供现场评委与观众点开即验；数据如实标注，不夸大、不虚构。</p>
+
+  <div class="ev">
+    <h2>六类意图链路零漏判<span class="ok">实测</span></h2>
+    <p>点单、加点、催菜、投诉、好评、特殊需求六条场景语句（合成语音布设、混入真实餐厅环境声），走完「识别→转写→意图→情绪→紧急度→人工介入」全链路，<b>六类意图各命中一条，链路无漏判</b>；催菜与投诉两条被自动标记为需人工介入。<b>实测日期 2026-11-26</b>，明细见样板间「真实接入」区块。</p>
+  </div>
+
+  <div class="ev">
+    <h2>171帧街景识别零误报<span class="ok">实测</span></h2>
+    <p>本地轻量模型（yolov8n，<b>12.8MB，浏览器CPU可跑</b>）逐帧识别真实街景视频，汽车、公交、卡车、长椅<b>零误报</b>；远处小目标漏检如实记录，不隐瞒。</p>
+  </div>
+
+  <div class="ev">
+    <h2>音视频闭环五段链路全通过<span class="ok">实测</span></h2>
+    <p>真实餐厅环境声＋真实中文语音＋真实视频，走完「采集→识别→分析→时序→事件」五段链路，同一套时间戳对齐。<b>实测日期 2026-11-26</b>。</p>
+  </div>
+
+  <div class="ev">
+    <h2>断网可演，画面不出门<span class="ok">核验</span></h2>
+    <p>演示三件资源（推理引擎 446KB、识别模型 12.8MB、示例视频 2.8MB）全部本地化部署于自有云端，<b>md5 与本地逐件一致（2026-12-01核验）</b>，页面与资源均 200；现场演示不依赖任何外部CDN。识别画面<b>只在本机处理</b>，快照上传默认关闭、可手动开启。</p>
+  </div>
+
+  <div class="ev">
+    <h2>隐私与数据口径<span class="ok">口径</span></h2>
+    <p>演示数据全部脱敏，品牌与场景全部自有；场景语句为合成语音布设、如实标注；观众<b>不登记任何联系方式</b>即可完整体验。</p>
+  </div>
+
+  <div class="entry">
+    <span class="kicker">🔔 现场体验入口（稳定地址）</span>
+    <a href="https://www.huodouai.com/ras/showroom.html">huodouai.com/ras/showroom.html</a>
+    <p>一键60秒导览 · 快捷语句点一下就发 · 无人值守模式自动演示 · 中英双语。本页与体验页均为稳定地址，赛后仍可复看。</p>
+  </div>
+
+  <footer>核验时间：2026-12-01。本页为稳定证据入口，实测明细以样板间页面「真实接入」区块为准；口径如有更新，以本页最新版本为准。</footer>
+</div>
+</body>
+</html>

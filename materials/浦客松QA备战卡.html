@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>浦客松QA备战卡</title>
+<!--
+设计判断：
+1. 视觉锚点：与《路演讲稿一页纸》同一锚点——餐厅后厨的暖光与木质账本，评委问答是备稿纸的背面。
+2. 主色相来源：餐厅暖光琥珀与深木色（真实材料：木质餐桌、暖黄灯罩）。
+3. 色系：琥珀主色相 4 层明度（深木 #3d2b1f / 暖棕 #6b4a32 / 琥珀 #c98a3d / 浅奶油 #f5ede2）+ 中性墨色，与讲稿一页纸完全一致，两页放一起像一套。
+4. 底色节奏：主底浅奶油（正文区），换底深木（话术红线区，反白），同一色相相邻明度。
+5. 封面：超尺度标题锁合——「问不倒」两个字当主视觉，备稿的底气就是封面。
+6. 编辑标记：内联 SVG 小餐铃，与讲稿一页纸同一个符号。
+-->
+<style>
+:root{
+  --ink:#2e2118;
+  --wood-deep:#3d2b1f;
+  --wood-mid:#6b4a32;
+  --amber:#c98a3d;
+  --cream:#f5ede2;
+  --cream-deep:#ece0cd;
+  --paper:#faf6ee;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:var(--cream)}
+body{
+  font-family:"Songti SC","Noto Serif CJK SC",serif;
+  color:var(--ink);
+  line-height:1.75;
+  font-size:17px;
+}
+.wrap{padding-left:22px;padding-right:22px;max-width:720px;margin:0 auto}
+@media(min-width:760px){.wrap{max-width:820px}}
+
+.cover{padding:64px 22px 40px;max-width:720px;margin:0 auto}
+@media(min-width:760px){.cover{max-width:820px}}
+.cover .kicker{
+  font-family:"PingFang SC","Noto Sans CJK SC",sans-serif;
+  font-size:13px;letter-spacing:.35em;color:var(--wood-mid);
+  margin-bottom:18px;
+}
+.cover h1{
+  font-size:64px;line-height:1.15;font-weight:700;color:var(--wood-deep);
+  letter-spacing:.04em;
+}
+.cover h1 .hl{color:var(--amber)}
+.cover .lede{
+  margin-top:22px;font-size:18px;color:var(--wood-mid);
+}
+.cover .meta{
+  margin-top:14px;font-family:"PingFang SC","Noto Sans CJK SC",sans-serif;
+  font-size:13px;color:var(--wood-mid);opacity:.8;
+}
+
+.sec{margin-top:56px}
+.eyebrow{
+  font-family:"PingFang SC","Noto Sans CJK SC",sans-serif;
+  font-size:12px;letter-spacing:.3em;color:var(--wood-mid);
+  margin-bottom:8px;
+}
+.sec h2{
+  font-size:30px;line-height:1.3;color:var(--wood-deep);font-weight:700;
+  margin-bottom:6px;
+}
+.sec .sub{color:var(--wood-mid);font-size:15px;margin-bottom:20px;font-family:"PingFang SC","Noto Sans CJK SC",sans-serif}
+.divider{border:none;border-top:1px solid var(--cream-deep);margin:40px 0 0}
+
+/* 问答卡：评委问 → 我答 → 底牌 */
+.qa-card{
+  background:var(--paper);border:1px solid var(--cream-deep);border-radius:4px;
+  padding:22px 18px;margin-top:16px;
+}
+.qa-card .q{
+  font-size:19px;color:var(--wood-deep);font-weight:700;line-height:1.5;
+  margin-bottom:12px;
+}
+.qa-card .q::before{
+  content:"问";display:inline-block;font-family:"PingFang SC","Noto Sans CJK SC",sans-serif;
+  font-size:12px;color:var(--paper);background:var(--wood-mid);
+  border-radius:3px;padding:1px 7px;margin-right:8px;vertical-align:2px;
+  letter-spacing:.1em;
+}
+.qa-card .a{font-size:16.5px;color:var(--ink)}
+.qa-card .a::before{
+  content:"答";display:inline-block;font-family:"PingFang SC","Noto Sans CJK SC",sans-serif;
+  font-size:12px;color:var(--paper);background:var(--amber);
+  border-radius:3px;padding:1px 7px;margin-right:8px;vertical-align:2px;
+  letter-spacing:.1em;
+}
+.qa-card .hold{
+  margin-top:12px;padding:12px 14px;background:rgba(201,138,61,.12);
+  border-left:3px solid var(--amber);border-radius:2px;
+  font-family:"PingFang SC","Noto Sans CJK SC",sans-serif;
+  font-size:14px;color:var(--wood-mid);line-height:1.7;
+}
+.qa-card .hold b{color:var(--wood-deep)}
+.qa-card .hold::before{
+  content:"底牌";font-weight:700;color:var(--amber);margin-right:8px;
+  letter-spacing:.1em;
+}
+
+/* 数据行 */
+.data-row{
+  display:flex;justify-content:space-between;align-items:baseline;
+  gap:16px;padding:11px 0;border-bottom:1px solid var(--cream-deep);
+}
+.data-row:last-child{border-bottom:none}
+.data-row .label{font-size:15.5px;color:var(--ink)}
+.data-row .val{
+  font-family:"PingFang SC","Noto Sans CJK SC",sans-serif;
+  font-size:20px;font-weight:600;color:var(--wood-deep);white-space:nowrap;
+  text-align:right;
+}
+
+/* 话术红线：深木换底 */
+.redline{
+  background:var(--wood-deep);color:var(--cream);
+  margin-top:28px;padding:36px 22px;
+}
+.redline .inner{max-width:676px;margin:0 auto}
+@media(min-width:760px){.redline .inner{max-width:776px}}
+.redline .eyebrow{color:var(--amber)}
+.redline h2{color:var(--paper)}
+.redline .sub{color:#d8c7ae}
+.redline ul{list-style:none}
+.redline li{
+  padding:12px 0 12px 26px;position:relative;font-size:16.5px;color:#e9ddc9;
+  border-bottom:1px solid rgba(245,237,226,.16);
+}
+.redline li:last-child{border-bottom:none}
+.redline li::before{
+  content:"";position:absolute;left:4px;top:22px;width:8px;height:8px;
+  border-radius:50%;background:var(--amber);
+}
+.redline li b{color:var(--paper)}
+
+footer{
+  margin-top:56px;padding:26px 22px 40px;background:var(--cream-deep);
+  font-family:"PingFang SC","Noto Sans CJK SC",sans-serif;
+  font-size:13px;color:var(--wood-mid);
+}
+footer .inner{max-width:676px;margin:0 auto}
+@media(min-width:760px){footer .inner{max-width:776px}}
+</style>
+</head>
+<body data-visualization-style="general-editorial">
+
+<div class="cover">
+  <div class="kicker">浦客松 · 2026-12-13 苏州 · 问答备稿</div>
+  <h1>问不<span class="hl">倒</span></h1>
+  <p class="lede">评委的问题就四类：大厂做了怎么办、假设不成立怎么办、你们凭什么、市场怎么长大。每类备一段两分钟的话，配上实测数据当底牌。答不上来的，诚实说「这点还需验证」，不编。</p>
+  <p class="meta">配合《路演讲稿一页纸》（已定稿）与《现场演示脚本 V1.1》使用。</p>
+</div>
+
+<div class="wrap">
+  <section class="sec">
+    <hr class="divider">
+    <div class="eyebrow">第一部分 · 四类必考题</div>
+    <h2>每类一段两分钟的话</h2>
+    <p class="sub">先给结论，再给证据，最后给路径。每张卡末尾是数据底牌，被追问时亮出来。</p>
+
+    <div class="qa-card">
+      <div class="q">大厂和成熟厂商都做了，你们怎么办？</div>
+      <div class="a">不硬比体量，比三样：速度、专注度、场景深度。大厂卖设备卖整体方案，一单一议、部署重、周期长；我们输出可进化的感知能力，一套底座复制到任何一家店，接入只要店里现成的摄像头和话筒。大厂做通用平台，我们只做餐厅这一个场景，把催菜、投诉、差评这些具体的事做到当场闭环——大厂的平台管「看得见」，我们管「当场办了」。</div>
+      <div class="hold">这套东西从第一版到能现场跑通用了一个月，每周都在长新能力；演示里每一环——语音识别、意图分析、画面识别、工单、看板——都是自己迭代出来的，不是拼装开源件。</div>
+    </div>
+
+    <div class="qa-card">
+      <div class="q">如果核心假设不成立——餐厅老板不买单、或者识别不准怎么办？</div>
+      <div class="a">假设分三层看。技术上：识别跑在浏览器本地已经实测验证，不准的场景也有明确升级路径——远处小目标漏检，可以提分辨率或换更大模型，这是工程问题不是方向问题。商业上：底座不靠卖硬件赚钱，接入成本压到接近零，先免费试点换数据回流，让底座越用越准。就算餐厅场景推进慢：同一套感知底座可以迁到其他「有现场、有顾客、有服务人员」的场景，底座的价值不绑死在餐厅。</div>
+      <div class="hold">171 帧真实街景识别零误报、六类经营意图零漏判——不是推演，是已经跑出来的数。</div>
+    </div>
+
+    <div class="qa-card">
+      <div class="q">你们团队有餐饮行业经验吗？资源够吗？</div>
+      <div class="a">餐饮业背景是短板，如实说。弥补动作已经做了三件：一是实地采集清单已列好（要采什么、去哪采、怎么用）；二是真实餐厅环境声和真实街景已经实测过一轮，171 帧逐帧验证；三是真实语料的公开渠道（MagicData-RAMC、mobiwusi）已提交申请，在途。技术侧全链路自研，没有黑盒——评委看到的每一个演示环节，代码都在我们自己手里。</div>
+      <div class="hold">被追问「自研到什么程度」时：识别模型用的是开源标准模型 YOLOv8n（12.8MB），结果可复算；上层的意图分析、工单流转、看板联动全部自研。</div>
+    </div>
+
+    <div class="qa-card">
+      <div class="q">市场是不是太小了？做大了怎么办？</div>
+      <div class="a">不堆「万亿市场」这种词。切入点很具体：中国有几百万家中小餐厅，其中「想用 AI 但用不起大厂方案」的是最大的一群，先服务他们。长大路径分三步：单店的感知能力 → 多店连锁的经营对比（哪家店哪个时段出了什么状况，一目了然）→ 跨业态复制。底座是通用的，餐厅是第一个练兵场。</div>
+      <div class="hold">被追问「跨业态举个例子」时：美容院、便利店、健身房——凡是「有现场、有顾客、有服务人员」的场景，同一套底座换个语料和识别类别就能跑。</div>
+    </div>
+  </section>
+
+  <section class="sec">
+    <hr class="divider">
+    <div class="eyebrow">第二部分 · 五个高频追问</div>
+    <h2>短问短答，不恋战</h2>
+    <p class="sub">这些题一两句话答完就收，答完主动把话头引回演示或数据。</p>
+
+    <div class="qa-card">
+      <div class="q">目标客户到底是谁？</div>
+      <div class="a">中小连锁餐厅和单店老板，先用试点店打样，再往连锁复制。</div>
+    </div>
+    <div class="qa-card">
+      <div class="q">跟竞品比，参数上有什么优势？</div>
+      <div class="a">我们不比硬件参数，比「当场闭环」：语音到工单秒级、识别在本地跑、断网也能用。而且数据不出店，对老板来说是隐私友好的。</div>
+      <div class="hold">数据底牌：</div>
+      <div style="margin-top:8px">
+        <div class="data-row"><span class="label">语音到工单</span><span class="val">秒级</span></div>
+        <div class="data-row"><span class="label">识别运行位置</span><span class="val">浏览器本地</span></div>
+        <div class="data-row"><span class="label">断网演示</span><span class="val">可演</span></div>
+        <div class="data-row"><span class="label">画面数据</span><span class="val">不出店</span></div>
+      </div>
+    </div>
+    <div class="qa-card">
+      <div class="q">怎么赚钱？定价多少？</div>
+      <div class="a">不卖设备。按店订阅感知能力，试点期免费换数据回流，之后按门店数阶梯计费。具体定价等试点跑完再定，现在给数字是不负责任的。</div>
+    </div>
+    <div class="qa-card">
+      <div class="q">现在做到什么阶段了？</div>
+      <div class="a">可演示的完整样板间已上线：一键导览、真实音视频接入、AI 识别、双语界面；另有 74 秒录屏和产品页可随时回看。真实语料在途，下一步是真实餐厅接入。</div>
+    </div>
+    <div class="qa-card">
+      <div class="q">这些数据可靠吗？怎么来的？</div>
+      <div class="a">三个来源，如实分说：真实餐厅环境声、真实街景视频逐帧识别（171 帧）、合成语音布设（页面已如实标注）。识别模型是开源标准模型，任何人可以复算。</div>
+    </div>
+  </section>
+</div>
+
+<div class="redline">
+  <div class="inner">
+    <div class="eyebrow">第三部分 · 话术红线</div>
+    <h2>四句话，上场前再默一遍</h2>
+    <p class="sub">现场翻车率高，故障时微笑切预案；这些话说了比不说更糟。</p>
+    <ul>
+      <li>不说<b>「这只是 demo，不完善」</b>——演示就是产品的一部分，不是半成品。</li>
+      <li>不说<b>「很简单」「很快」</b>——贬低自己的活，评委不会加分。</li>
+      <li>不知道的答<b>「这点还需验证」</b>，紧接着补上已知的那部分，不编造、不硬撑。</li>
+      <li>不堆<b>「万亿市场」「颠覆行业」</b>——评委听腻了，具体的一间店比宏大的词有说服力。</li>
+    </ul>
+  </div>
+</div>
+
+<footer>
+  <div class="inner">浦客松参赛展示 · QA备战卡 · 2026-12-01 备稿 · 配合《路演讲稿一页纸》（已定稿）与《现场演示脚本 V1.1》使用 · 数据口径见样板间实测记录</div>
+</footer>
+
+</body>
+</html>

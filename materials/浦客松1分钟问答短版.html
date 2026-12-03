@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>浦客松1分钟问答短版</title>
+<!--
+设计判断：
+1. 视觉锚点：路演现场的秒表——问答只有1分钟，每题15秒收口；冷墨蓝为底，琥珀色只给计时与关键底牌。
+2. 主色相来源：评委席深色正装与秒表刻度的墨蓝。
+3. 色系：墨蓝 #101826 / #1A2436 / #2A3A55 / 浅雾蓝 #E8EDF5，强调琥珀 #E8A33D。
+4. 底色节奏：主底深墨蓝（封面与必考题），换底浅雾蓝（追问与红线区），同一色相相邻明度。
+5. 封面：超尺度标题锁合——「1分钟，答完就收」大标题 + 一句开场，无图。
+6. 编辑标记：秒表刻度（内联SVG小圆环+刻度点），贯穿章节眉标。
+-->
+<style>
+  :root{
+    --ink-900:#0E1622;
+    --ink-800:#141E2E;
+    --ink-700:#1E2B40;
+    --ink-500:#3A4A66;
+    --mist-100:#E9EEF6;
+    --mist-200:#DDE5F0;
+    --amber:#E8A33D;
+    --amber-soft:rgba(232,163,61,.16);
+    --text-hi:#F2F5FA;
+    --text-mid:#B9C4D6;
+    --text-dim:#8494AC;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{background:var(--ink-900)}
+  body{
+    font-family:"PingFang SC","Noto Sans CJK SC",sans-serif;
+    color:var(--text-mid);
+    line-height:1.7;
+    -webkit-font-smoothing:antialiased;
+  }
+  .wrap{padding-left:22px;padding-right:22px}
+
+  /* ===== 封面：超尺度标题锁合 ===== */
+  .cover{padding-top:64px;padding-bottom:40px}
+  .kicker{
+    display:flex;align-items:center;gap:8px;
+    font-size:12px;letter-spacing:.35em;color:var(--text-dim);
+    margin-bottom:26px;
+  }
+  .kicker svg{flex:none}
+  h1{
+    font-family:"Songti SC","Noto Serif CJK SC",serif;
+    font-weight:700;
+    color:var(--text-hi);
+    font-size:56px;
+    line-height:1.18;
+    letter-spacing:.01em;
+  }
+  h1 .amber{color:var(--amber)}
+  .cover-lede{
+    margin-top:22px;
+    font-size:16px;
+    color:var(--text-mid);
+    max-width:30em;
+  }
+  .cover-lede strong{color:var(--text-hi);font-weight:600}
+  .cover-meta{
+    margin-top:30px;
+    display:flex;gap:18px;flex-wrap:wrap;
+    font-size:13px;color:var(--text-dim);
+  }
+  .cover-meta span{display:flex;align-items:center;gap:6px}
+  .cover-meta i{width:6px;height:6px;border-radius:50%;background:var(--amber);display:inline-block}
+
+  /* ===== 章节标题：眉标在上、主标题在下 ===== */
+  section{padding-top:52px;padding-bottom:8px}
+  .sec-kicker{
+    font-size:12px;letter-spacing:.3em;color:var(--text-dim);
+    display:flex;align-items:center;gap:8px;margin-bottom:12px;
+  }
+  h2{
+    font-family:"Songti SC","Noto Serif CJK SC",serif;
+    font-size:27px;font-weight:700;color:var(--text-hi);
+    line-height:1.3;margin-bottom:8px;
+  }
+  .sec-note{font-size:14px;color:var(--text-dim);margin-bottom:26px}
+
+  /* ===== 浅底条目块：必考题 ===== */
+  .qa{display:flex;flex-direction:column;gap:14px}
+  .qa-item{
+    background:var(--ink-800);
+    border:1px solid rgba(232,163,61,.14);
+    border-radius:4px;
+    padding:18px 18px 16px;
+  }
+  .qa-q{
+    display:flex;align-items:baseline;gap:10px;
+    font-size:17px;font-weight:600;color:var(--text-hi);
+    margin-bottom:10px;
+  }
+  .qa-q .no{
+    font-family:"Songti SC","Noto Serif CJK SC",serif;
+    color:var(--amber);font-size:15px;flex:none;
+  }
+  .qa-a{font-size:15.5px;color:var(--text-mid)}
+  .qa-a strong{color:var(--text-hi);font-weight:600}
+  .qa-card{
+    margin-top:12px;
+    font-size:13.5px;color:var(--amber);
+    background:var(--amber-soft);
+    border-radius:3px;
+    padding:7px 10px;
+    display:inline-block;
+  }
+  .qa-card b{font-weight:600}
+
+  /* ===== 换底区：追问与红线 ===== */
+  .flip{
+    background:var(--mist-100);
+    color:#2A3A55;
+    margin-top:52px;
+    padding-top:44px;padding-bottom:40px;
+  }
+  .flip .sec-kicker{color:#6B7C99}
+  .flip h2{color:#141E2E}
+  .flip .sec-note{color:#6B7C99}
+  .pair{border-top:1px solid rgba(42,58,85,.18)}
+  .pair-row{
+    display:grid;
+    grid-template-columns:88px 1fr;
+    gap:14px;
+    padding:13px 0;
+    border-bottom:1px solid rgba(42,58,85,.14);
+    align-items:baseline;
+  }
+  .pair-row dt{
+    font-size:14.5px;font-weight:600;color:#141E2E;
+  }
+  .pair-row dd{font-size:15px;color:#3A4A66}
+  .pair-row dd b{color:#141E2E;font-weight:600}
+
+  .redline{margin-top:34px}
+  .redline h3{
+    font-size:15px;letter-spacing:.2em;color:#8A5A1E;
+    margin-bottom:12px;font-weight:600;
+  }
+  .redline ul{list-style:none}
+  .redline li{
+    font-size:15px;color:#3A4A66;
+    padding:9px 0 9px 20px;position:relative;
+    border-bottom:1px dashed rgba(42,58,85,.16);
+  }
+  .redline li:last-child{border-bottom:none}
+  .redline li::before{
+    content:"";position:absolute;left:2px;top:18px;
+    width:7px;height:7px;border-radius:50%;background:#C77F2A;
+  }
+  .redline li b{color:#141E2E;font-weight:600}
+
+  /* ===== 收口纪律 ===== */
+  .closing{padding-top:48px;padding-bottom:64px}
+  .closing-block{
+    border-left:3px solid var(--amber);
+    padding:6px 0 6px 18px;
+  }
+  .closing-block p{
+    font-family:"Songti SC","Noto Serif CJK SC",serif;
+    font-size:21px;color:var(--text-hi);line-height:1.6;
+  }
+  .closing-sub{margin-top:14px;font-size:14px;color:var(--text-dim)}
+
+  /* 进场动效 */
+  @media (prefers-reduced-motion: no-preference){
+    .cover .kicker,.cover h1,.cover-lede,.cover-meta{
+      animation:rise .7s ease both;
+    }
+    .cover h1{animation-delay:.12s}
+    .cover-lede{animation-delay:.24s}
+    .cover-meta{animation-delay:.36s}
+    @keyframes rise{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+  }
+
+  @media (min-width:760px){
+    .wrap,.cover,.flip-inner{max-width:680px;margin-left:auto;margin-right:auto}
+    h1{font-size:72px}
+  }
+</style>
+</head>
+<body data-visualization-style="general-editorial">
+
+<!-- 封面 -->
+<header class="cover wrap">
+  <div class="kicker">
+    <svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><circle cx="7" cy="7" r="5.6" fill="none" stroke="#E8A33D" stroke-width="1.4"/><path d="M7 4v3.4l2.2 1.4" fill="none" stroke="#E8A33D" stroke-width="1.4" stroke-linecap="round"/></svg>
+    浦客松 · 游园评审问答
+  </div>
+  <h1>1分钟，<br>答完就<span class="amber">收</span></h1>
+  <p class="cover-lede">游园评审是<strong>2分钟演示＋1分钟问答</strong>。1分钟通常只够1–2个问题，每题按<strong>15秒</strong>准备：一句立场、一句底牌，答完就停，评委追问再给第二层。</p>
+  <div class="cover-meta">
+    <span><i></i>四类必考题 · 15秒版</span>
+    <span><i></i>五个高频追问 · 一句话版</span>
+    <span><i></i>红线四条沿用</span>
+  </div>
+</header>
+
+<!-- 四类必考题 -->
+<section class="wrap">
+  <div class="sec-kicker">
+    <svg width="12" height="12" viewBox="0 0 14 14" aria-hidden="true"><circle cx="7" cy="7" r="5.6" fill="none" stroke="#8494AC" stroke-width="1.4"/><path d="M7 4v3.4l2.2 1.4" fill="none" stroke="#8494AC" stroke-width="1.4" stroke-linecap="round"/></svg>
+    第一部分
+  </div>
+  <h2>四类必考题，每题15秒</h2>
+  <p class="sec-note">口径与QA备战卡一致，压缩到两三句；底牌只报数字，不展开。</p>
+  <div class="qa">
+    <div class="qa-item">
+      <div class="qa-q"><span class="no">壹</span>大厂做了怎么办？</div>
+      <p class="qa-a">不跟大厂比体量，比<strong>速度和场景深度</strong>——大厂做「看得见」的监控，我们做「当场办了」的闭环，从一句话进来到工单派出去，十秒内完成。</p>
+      <div class="qa-card"><b>底牌：</b>V1 到 V3.0 只用一个月，全链路自研。</div>
+    </div>
+    <div class="qa-item">
+      <div class="qa-q"><span class="no">贰</span>假设不成立怎么办？</div>
+      <p class="qa-a">分三层答：<strong>技术</strong>已实测站得住；<strong>商业</strong>不靠卖硬件，输出的是可复制的感知能力；就算餐饮不成立，<strong>底座</strong>换个业态照样跑。</p>
+      <div class="qa-card"><b>底牌：</b>171 帧零误报、六类意图零漏判。</div>
+    </div>
+    <div class="qa-item">
+      <div class="qa-q"><span class="no">叁</span>团队凭什么？</div>
+      <p class="qa-a">餐饮行业经验是短板，<strong>如实说</strong>；弥补动作列三件：实地采集清单、真实环境实测、行业语料在途——用工程速度换行业理解。</p>
+    </div>
+    <div class="qa-item">
+      <div class="qa-q"><span class="no">肆</span>市场怎么长大？</div>
+      <p class="qa-a">不堆「万亿市场」。从<strong>几百万家中小餐厅</strong>切入：先跑通一家店，再复制到一条街，再进连锁品牌，三步走。</p>
+    </div>
+  </div>
+</section>
+
+<!-- 换底：追问与红线 -->
+<div class="flip">
+  <div class="flip-inner wrap">
+    <section style="padding-top:0">
+      <div class="sec-kicker">
+        <svg width="12" height="12" viewBox="0 0 14 14" aria-hidden="true"><circle cx="7" cy="7" r="5.6" fill="none" stroke="#6B7C99" stroke-width="1.4"/><path d="M7 4v3.4l2.2 1.4" fill="none" stroke="#6B7C99" stroke-width="1.4" stroke-linecap="round"/></svg>
+        第二部分
+      </div>
+      <h2>五个高频追问，一句话收</h2>
+      <p class="sec-note">短问短答，答完就停；差异化一题背熟四行底牌。</p>
+      <dl class="pair">
+        <div class="pair-row"><dt>客群</dt><dd>中小餐厅老板，<b>先跑通单店，再复制连锁</b>。</dd></div>
+        <div class="pair-row"><dt>差异化</dt><dd><b>秒级、本地跑、断网可演、数据不出店</b>。</dd></div>
+        <div class="pair-row"><dt>盈利</dt><dd>不卖硬件，<b>输出可复制的AI经营感知能力</b>。</dd></div>
+        <div class="pair-row"><dt>进展</dt><dd>样板间 V3.0 已上线、<b>现场可演示</b>；V1 到 V3.0 一个月。</dd></div>
+        <div class="pair-row"><dt>数据来源</dt><dd>只用实测数据，<b>合成数据如实标注</b>。</dd></div>
+      </dl>
+      <div class="redline">
+        <h3>红线四条（沿用备战卡）</h3>
+        <ul>
+          <li>不说<b>「这只是 demo」</b></li>
+          <li>不说<b>「很简单」</b></li>
+          <li>不知道就答<b>「这点还需验证」</b></li>
+          <li>不堆<b>宏大词汇</b></li>
+        </ul>
+      </div>
+    </section>
+  </div>
+</div>
+
+<!-- 收口 -->
+<section class="closing wrap">
+  <div class="sec-kicker">
+    <svg width="12" height="12" viewBox="0 0 14 14" aria-hidden="true"><circle cx="7" cy="7" r="5.6" fill="none" stroke="#8494AC" stroke-width="1.4"/><path d="M7 4v3.4l2.2 1.4" fill="none" stroke="#8494AC" stroke-width="1.4" stroke-linecap="round"/></svg>
+    收口纪律
+  </div>
+  <div class="closing-block">
+    <p>一两句话答完就收，说一次就停；<br>不道歉、不拖尾、不抢第二句。</p>
+  </div>
+  <p class="closing-sub">时间预算：1分钟问答按 1–2 题准备，每题 15 秒，留出评委追问的空隙。若晋级路演（4分钟+2分钟），另用扩版预案。</p>
+</section>
+
+</body>
+</html>

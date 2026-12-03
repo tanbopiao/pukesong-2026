@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>浦客松4分钟扩版路演预案</title>
+<!--
+设计判断：
+1. 视觉锚点：路演舞台的场记板与秒表——与1分钟问答短版卡同一系列（墨蓝+琥珀），扩版是「晋级后」的加时赛。
+2. 主色相来源：评委席深色正装与秒表刻度的墨蓝；琥珀只给时间刻度与关键底牌。
+3. 色系：墨蓝 #0E1622/#141E2E/#1E2B40/#3A4A66 + 浅雾蓝 #E9EEF6，强调琥珀 #E8A33D。
+4. 底色节奏：主底深墨蓝（时间轴与演示段），换底浅雾蓝（问答与装备区）。
+5. 封面：超尺度标题锁合——「4分钟，加时打法」+ 一句开场，无图。
+6. 编辑标记：秒表刻度小圆环，贯穿章节眉标。
+-->
+<style>
+  :root{
+    --ink-900:#0E1622;
+    --ink-800:#141E2E;
+    --ink-700:#1E2B40;
+    --ink-500:#3A4A66;
+    --mist-100:#E9EEF6;
+    --amber:#E8A33D;
+    --amber-soft:rgba(232,163,61,.16);
+    --text-hi:#F2F5FA;
+    --text-mid:#B9C4D6;
+    --text-dim:#8494AC;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{background:var(--ink-900)}
+  body{
+    font-family:"PingFang SC","Noto Sans CJK SC",sans-serif;
+    color:var(--text-mid);
+    line-height:1.7;
+    -webkit-font-smoothing:antialiased;
+  }
+  .wrap{padding-left:22px;padding-right:22px}
+
+  .cover{padding-top:64px;padding-bottom:40px}
+  .kicker{
+    display:flex;align-items:center;gap:8px;
+    font-size:12px;letter-spacing:.35em;color:var(--text-dim);
+    margin-bottom:26px;
+  }
+  h1{
+    font-family:"Songti SC","Noto Serif CJK SC",serif;
+    font-weight:700;color:var(--text-hi);
+    font-size:54px;line-height:1.18;letter-spacing:.01em;
+  }
+  h1 .amber{color:var(--amber)}
+  .cover-lede{margin-top:22px;font-size:16px;max-width:30em}
+  .cover-lede strong{color:var(--text-hi);font-weight:600}
+  .cover-meta{margin-top:30px;display:flex;gap:18px;flex-wrap:wrap;font-size:13px;color:var(--text-dim)}
+  .cover-meta span{display:flex;align-items:center;gap:6px}
+  .cover-meta i{width:6px;height:6px;border-radius:50%;background:var(--amber);display:inline-block}
+
+  section{padding-top:52px;padding-bottom:8px}
+  .sec-kicker{
+    font-size:12px;letter-spacing:.3em;color:var(--text-dim);
+    display:flex;align-items:center;gap:8px;margin-bottom:12px;
+  }
+  h2{
+    font-family:"Songti SC","Noto Serif CJK SC",serif;
+    font-size:27px;font-weight:700;color:var(--text-hi);
+    line-height:1.3;margin-bottom:8px;
+  }
+  .sec-note{font-size:14px;color:var(--text-dim);margin-bottom:26px}
+
+  /* 时间轴：圆点+竖线轨 */
+  .rail{list-style:none;--title-size:17px;--title-lh:1.35;--dot:12px;
+    --dot-top:calc((var(--title-size) * var(--title-lh) - var(--dot)) / 2);
+    --dot-center:calc(var(--dot-top) + var(--dot) / 2);}
+  .rail-item{display:grid;grid-template-columns:12px 1fr;column-gap:14px;align-items:stretch}
+  .rail-mark{position:relative;width:12px}
+  .rail-mark::before{
+    content:"";position:absolute;left:50%;transform:translateX(-50%);
+    top:var(--dot-center);bottom:calc(-1 * var(--dot-center));
+    width:2px;background:currentColor;opacity:.45;z-index:0;
+  }
+  .rail-item:last-child .rail-mark::before{display:none}
+  .rail-dot{
+    position:relative;z-index:1;display:block;
+    width:var(--dot);height:var(--dot);
+    margin-top:var(--dot-top);border-radius:50%;background:var(--amber);
+  }
+  .rail-body{padding-bottom:26px}
+  .rail-item:last-child .rail-body{padding-bottom:0}
+  .rail-body h3{margin:0 0 6px;font-size:var(--title-size);line-height:var(--title-lh);color:var(--text-hi)}
+  .rail-body h3 .t{color:var(--amber);font-family:"Songti SC","Noto Serif CJK SC",serif;margin-right:8px}
+  .rail-body p{font-size:15px}
+  .rail-body p strong{color:var(--text-hi);font-weight:600}
+
+  /* 换底区 */
+  .flip{background:var(--mist-100);color:#2A3A55;margin-top:52px;padding-top:44px;padding-bottom:40px}
+  .flip .sec-kicker{color:#6B7C99}
+  .flip h2{color:#141E2E}
+  .flip .sec-note{color:#6B7C99}
+  .flip .pair{border-top:1px solid rgba(42,58,85,.18)}
+  .pair-row{
+    display:grid;grid-template-columns:96px 1fr;gap:14px;
+    padding:13px 0;border-bottom:1px solid rgba(42,58,85,.14);align-items:baseline;
+  }
+  .pair-row dt{font-size:14.5px;font-weight:600;color:#141E2E}
+  .pair-row dd{font-size:15px;color:#3A4A66}
+  .pair-row dd b{color:#141E2E;font-weight:600}
+
+  .kit{margin-top:34px}
+  .kit h3{font-size:15px;letter-spacing:.2em;color:#8A5A1E;margin-bottom:12px;font-weight:600}
+  .kit ul{list-style:none}
+  .kit li{font-size:15px;color:#3A4A66;padding:9px 0 9px 20px;position:relative;border-bottom:1px dashed rgba(42,58,85,.16)}
+  .kit li:last-child{border-bottom:none}
+  .kit li::before{content:"";position:absolute;left:2px;top:18px;width:7px;height:7px;border-radius:50%;background:#C77F2A}
+  .kit li b{color:#141E2E;font-weight:600}
+
+  .closing{padding-top:48px;padding-bottom:64px}
+  .closing-block{border-left:3px solid var(--amber);padding:6px 0 6px 18px}
+  .closing-block p{font-family:"Songti SC","Noto Serif CJK SC",serif;font-size:21px;color:var(--text-hi);line-height:1.6}
+  .closing-sub{margin-top:14px;font-size:14px;color:var(--text-dim)}
+
+  @media (prefers-reduced-motion: no-preference){
+    .cover .kicker,.cover h1,.cover-lede,.cover-meta{animation:rise .7s ease both}
+    .cover h1{animation-delay:.12s}
+    .cover-lede{animation-delay:.24s}
+    .cover-meta{animation-delay:.36s}
+    @keyframes rise{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+  }
+  @media (min-width:760px){
+    .wrap,.cover,.flip-inner{max-width:680px;margin-left:auto;margin-right:auto}
+    h1{font-size:70px}
+  }
+</style>
+</head>
+<body data-visualization-style="general-editorial">
+
+<!-- 封面 -->
+<header class="cover wrap">
+  <div class="kicker">
+    <svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><circle cx="7" cy="7" r="5.6" fill="none" stroke="#E8A33D" stroke-width="1.4"/><path d="M7 4v3.4l2.2 1.4" fill="none" stroke="#E8A33D" stroke-width="1.4" stroke-linecap="round"/></svg>
+    浦客松 · 晋级路演预案
+  </div>
+  <h1>4分钟，<br>加时<span class="amber">打法</span></h1>
+  <p class="cover-lede">13:30 公布晋级名单（最多15队），14:00 起正式路演：<strong>4分钟演示＋2分钟问答</strong>，13:30–14:00 调试设备（有线或腾讯会议投屏）。本预案把90秒演示扩成4分钟完整叙事，问答直接用QA备战卡的两分钟答法。</p>
+  <div class="cover-meta">
+    <span><i></i>四段式叙事 · 240秒切分</span>
+    <span><i></i>三爆点原样保留</span>
+    <span><i></i>2分钟问答用备战卡原版</span>
+  </div>
+</header>
+
+<!-- 时间轴 -->
+<section class="wrap">
+  <div class="sec-kicker">
+    <svg width="12" height="12" viewBox="0 0 14 14" aria-hidden="true"><circle cx="7" cy="7" r="5.6" fill="none" stroke="#8494AC" stroke-width="1.4"/><path d="M7 4v3.4l2.2 1.4" fill="none" stroke="#8494AC" stroke-width="1.4" stroke-linecap="round"/></svg>
+    第一部分
+  </div>
+  <h2>240秒切分：讲稿四段式打底</h2>
+  <p class="sec-note">扩版原则：爆点不加密度、只加叙事——90秒演示整段嵌进第三段，前后用讲稿补「为什么」和「值多少」。</p>
+  <ol class="rail">
+    <li class="rail-item">
+      <div class="rail-mark" aria-hidden="true"><span class="rail-dot"></span></div>
+      <div class="rail-body">
+        <h3><span class="t">0–30s</span>痛点开场（讲稿第一段）</h3>
+        <p>三痛点完整讲：晚高峰后厨缺人、前厅催单、老板两头盯不过来——<strong>问题不是没人，是没人看得见</strong>。画面停在样板间首页，不急着启动导览。</p>
+      </div>
+    </li>
+    <li class="rail-item">
+      <div class="rail-mark" aria-hidden="true"><span class="rail-dot"></span></div>
+      <div class="rail-body">
+        <h3><span class="t">30–60s</span>现有办法为什么不行（讲稿第二段）</h3>
+        <p>装监控只能「回看」，请人盯只能「盯得过来几家」——<strong>看得见和办得了之间断了一截</strong>。收在一句：我们要做的是把看见变成工单。</p>
+      </div>
+    </li>
+    <li class="rail-item">
+      <div class="rail-mark" aria-hidden="true"><span class="rail-dot"></span></div>
+      <div class="rail-body">
+        <h3><span class="t">60–150s</span>现场演示：90秒脚本整段嵌入</h3>
+        <p>三爆点顺序不变：<strong>语音→工单→摄像头→断网收尾</strong>。话术只用预存六条；到场先喂模型；导览点到第1步就收，再手动走爆点。翻车即切预案，不停顿解释。</p>
+      </div>
+    </li>
+    <li class="rail-item">
+      <div class="rail-mark" aria-hidden="true"><span class="rail-dot"></span></div>
+      <div class="rail-body">
+        <h3><span class="t">150–210s</span>做法与取舍＋数据与代价（讲稿三、四段）</h3>
+        <p>为什么跑在浏览器本地：12.8MB模型、<strong>数据不出店</strong>；代价如实说：识别为每秒1帧、合成数据如实标注。商业价值口径句在此段收——<strong>不卖硬件，输出可复制的AI经营感知能力</strong>。</p>
+      </div>
+    </li>
+    <li class="rail-item">
+      <div class="rail-mark" aria-hidden="true"><span class="rail-dot"></span></div>
+      <div class="rail-body">
+        <h3><span class="t">210–240s</span>落地路径＋收尾</h3>
+        <p>我们不卖一台设备，输出的是可复制、可进化的AI经营感知能力。<strong>落地，只差一间店。</strong>说一次「要什么」就停，不道歉、不拖尾。</p>
+      </div>
+    </li>
+  </ol>
+</section>
+
+<!-- 换底：问答与装备 -->
+<div class="flip">
+  <div class="flip-inner wrap">
+    <section style="padding-top:0">
+      <div class="sec-kicker">
+        <svg width="12" height="12" viewBox="0 0 14 14" aria-hidden="true"><circle cx="7" cy="7" r="5.6" fill="none" stroke="#6B7C99" stroke-width="1.4"/><path d="M7 4v3.4l2.2 1.4" fill="none" stroke="#6B7C99" stroke-width="1.4" stroke-linecap="round"/></svg>
+        第二部分
+      </div>
+      <h2>2分钟问答与到场装备</h2>
+      <p class="sec-note">问答不用另备口径——QA备战卡的两分钟答法就是按这个时长写的，直接用。</p>
+      <dl class="pair">
+        <div class="pair-row"><dt>问答口径</dt><dd><b>QA备战卡原版两分钟答法</b>：大厂竞争、核心假设、团队经验、市场大小四类必考，各配数据底牌。</dd></div>
+        <div class="pair-row"><dt>高频追问</dt><dd>客群、差异化、盈利、进展、数据来源——<b>短问短答</b>；差异化四行底牌：秒级、本地跑、断网可演、数据不出店。</dd></div>
+        <div class="pair-row"><dt>红线四条</dt><dd>不说「这只是demo」、不说「很简单」、不知道答「这点还需验证」、<b>不堆宏大词汇</b>。</dd></div>
+        <div class="pair-row"><dt>投屏调试</dt><dd>13:30–14:00 调试设备，<b>有线或腾讯会议</b>二选一提前定；调试时段顺手把模型喂好。</dd></div>
+        <div class="pair-row"><dt>演示机</dt><dd><b>完整版 Chrome</b>（开源内核缺 H.264 会黑屏）；到场第一件事播示例视频确认画面，再开AI识别。</dd></div>
+        <div class="pair-row"><dt>兜底</dt><dd>74秒录屏随时可切；断网段只演已加载模型与已生成工单，话术如实说<b>「本地已留存」</b>。</dd></div>
+      </dl>
+      <div class="kit">
+        <h3>与游园评审的关系</h3>
+        <ul>
+          <li>上午游园评审（2分钟演示＋1分钟问答）<b>照旧用90秒脚本＋1分钟问答短版</b>，本预案只在晋级后启用。</li>
+          <li>两套物料不冲突：演示动线、样板间、话术完全同一套，<b>只是讲稿前后加长</b>。</li>
+          <li>若未晋级，本预案封存不启用，无额外成本。</li>
+        </ul>
+      </div>
+    </section>
+  </div>
+</div>
+
+<!-- 收口 -->
+<section class="closing wrap">
+  <div class="sec-kicker">
+    <svg width="12" height="12" viewBox="0 0 14 14" aria-hidden="true"><circle cx="7" cy="7" r="5.6" fill="none" stroke="#8494AC" stroke-width="1.4"/><path d="M7 4v3.4l2.2 1.4" fill="none" stroke="#8494AC" stroke-width="1.4" stroke-linecap="round"/></svg>
+    排练口径
+  </div>
+  <div class="closing-block">
+    <p>扩版不加新动作，只加叙事；<br>爆点段与上午一字不差，手上才有肌肉记忆。</p>
+  </div>
+  <p class="closing-sub">录取通知最晚 2026-12-06；晋级名单 2026-12-13 13:30 现场公布。本预案为候用稿，启用与否以当日晋级结果为准。</p>
+</section>
+
+</body>
+</html>

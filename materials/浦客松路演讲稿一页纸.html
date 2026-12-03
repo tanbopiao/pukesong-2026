@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>浦客松路演讲稿一页纸</title>
+<!--
+设计判断：
+1. 视觉锚点：餐厅后厨的暖光与木质账本——路演备稿纸放在餐厅桌面上。
+2. 主色相来源：餐厅暖光琥珀与深木色（真实材料：木质餐桌、暖黄灯罩）。
+3. 色系：琥珀主色相 4 层明度（深木 #3d2b1f / 暖棕 #6b4a32 / 琥珀 #c98a3d / 浅奶油 #f5ede2）+ 中性墨色。
+4. 底色节奏：主底浅奶油（正文区），换底深木（四段式讲稿区，反白），同一色相相邻明度。
+5. 封面：超尺度标题锁合——「落地只差一间店」超大字号开场，叙事句本身是主视觉。
+6. 编辑标记：内联 SVG 画一只小餐铃，取自餐厅叫餐铃，贯穿章节眉标。
+-->
+<style>
+:root{
+  --ink:#2e2118;
+  --wood-deep:#3d2b1f;
+  --wood-mid:#6b4a32;
+  --amber:#c98a3d;
+  --cream:#f5ede2;
+  --cream-deep:#ece0cd;
+  --paper:#faf6ee;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:var(--cream)}
+body{
+  font-family:"Songti SC","Noto Serif CJK SC",serif;
+  color:var(--ink);
+  line-height:1.75;
+  font-size:17px;
+}
+.wrap{padding-left:22px;padding-right:22px;max-width:720px;margin:0 auto}
+@media(min-width:760px){.wrap{max-width:820px}}
+
+/* 封面：超尺度标题锁合 */
+.cover{padding:64px 22px 40px;max-width:720px;margin:0 auto}
+@media(min-width:760px){.cover{max-width:820px}}
+.cover .kicker{
+  font-family:"PingFang SC","Noto Sans CJK SC",sans-serif;
+  font-size:13px;letter-spacing:.35em;color:var(--wood-mid);
+  margin-bottom:18px;
+}
+.cover h1{
+  font-size:56px;line-height:1.18;font-weight:700;color:var(--wood-deep);
+  letter-spacing:.02em;
+}
+.cover h1 .hl{color:var(--amber)}
+.cover .lede{
+  margin-top:22px;font-size:18px;color:var(--wood-mid);
+}
+.cover .meta{
+  margin-top:14px;font-family:"PingFang SC","Noto Sans CJK SC",sans-serif;
+  font-size:13px;color:var(--wood-mid);opacity:.8;
+}
+.bell{display:inline-block;vertical-align:-2px;margin-right:6px}
+
+/* 章节标题：眉标在上、主标题在下 */
+.sec{margin-top:56px}
+.eyebrow{
+  font-family:"PingFang SC","Noto Sans CJK SC",sans-serif;
+  font-size:12px;letter-spacing:.3em;color:var(--wood-mid);
+  text-transform:uppercase;margin-bottom:8px;
+}
+.sec h2{
+  font-size:30px;line-height:1.3;color:var(--wood-deep);font-weight:700;
+  margin-bottom:6px;
+}
+.sec .sub{color:var(--wood-mid);font-size:15px;margin-bottom:20px;font-family:"PingFang SC","Noto Sans CJK SC",sans-serif}
+.divider{border:none;border-top:1px solid var(--cream-deep);margin:40px 0 0}
+
+/* 四段式讲稿：深木换底区 */
+.speech{
+  background:var(--wood-deep);color:var(--cream);
+  margin-top:28px;padding:36px 22px;
+}
+.speech .inner{max-width:676px;margin:0 auto}
+@media(min-width:760px){.speech .inner{max-width:776px}}
+.speech .eyebrow{color:var(--amber)}
+.speech h2{color:var(--paper)}
+.speech .sub{color:#d8c7ae}
+.speech-block{margin-top:26px;padding-top:22px;border-top:1px solid rgba(245,237,226,.18)}
+.speech-block .tag{
+  font-family:"PingFang SC","Noto Sans CJK SC",sans-serif;
+  font-size:12px;letter-spacing:.2em;color:var(--amber);margin-bottom:8px;
+}
+.speech-block h3{font-size:20px;color:var(--paper);margin-bottom:10px;line-height:1.4}
+.speech-block p{color:#e9ddc9;font-size:16.5px}
+.speech-block .say{
+  margin-top:12px;padding:14px 16px;background:rgba(201,138,61,.14);
+  border-left:3px solid var(--amber);border-radius:2px;
+  font-size:16.5px;color:var(--paper);line-height:1.7;
+}
+.speech-block .say b{color:var(--amber)}
+
+/* 六页主线：浅底条目块 */
+.page-card{
+  background:var(--paper);border:1px solid var(--cream-deep);border-radius:4px;
+  padding:20px 18px;margin-top:14px;
+}
+.page-card .no{
+  font-family:"PingFang SC","Noto Sans CJK SC",sans-serif;
+  font-size:12px;letter-spacing:.25em;color:var(--amber);margin-bottom:6px;
+}
+.page-card h3{font-size:19px;color:var(--wood-deep);margin-bottom:8px;line-height:1.45}
+.page-card p{font-size:16px;color:var(--ink)}
+.page-card .cue{
+  margin-top:10px;font-family:"PingFang SC","Noto Sans CJK SC",sans-serif;
+  font-size:13.5px;color:var(--wood-mid);
+}
+.page-card .cue b{color:var(--wood-mid)}
+
+/* 数据行：左说明右主数据 */
+.data-row{
+  display:flex;justify-content:space-between;align-items:baseline;
+  gap:16px;padding:12px 0;border-bottom:1px solid var(--cream-deep);
+}
+.data-row:last-child{border-bottom:none}
+.data-row .label{font-size:16px;color:var(--ink)}
+.data-row .val{
+  font-family:"PingFang SC","Noto Sans CJK SC",sans-serif;
+  font-size:22px;font-weight:600;color:var(--wood-deep);white-space:nowrap;
+  text-align:right;
+}
+
+/* 检验标准与提醒 */
+.check{
+  background:var(--cream-deep);border-radius:4px;padding:20px 18px;margin-top:14px;
+}
+.check p{font-size:16px}
+.check b{color:var(--wood-deep)}
+ul.plain{list-style:none}
+ul.plain li{
+  padding:10px 0 10px 20px;position:relative;font-size:16px;
+  border-bottom:1px solid var(--cream-deep);
+}
+ul.plain li:last-child{border-bottom:none}
+ul.plain li::before{
+  content:"";position:absolute;left:2px;top:20px;width:7px;height:7px;
+  border-radius:50%;background:var(--amber);
+}
+
+footer{
+  margin-top:56px;padding:26px 22px 40px;background:var(--cream-deep);
+  font-family:"PingFang SC","Noto Sans CJK SC",sans-serif;
+  font-size:13px;color:var(--wood-mid);
+}
+footer .inner{max-width:676px;margin:0 auto}
+@media(min-width:760px){footer .inner{max-width:776px}}
+</style>
+</head>
+<body data-visualization-style="general-editorial">
+
+<div class="cover">
+  <div class="kicker">浦客松 · 2026-12-13 苏州 · 路演备稿</div>
+  <h1>落地<span class="hl">只差一间店</span></h1>
+  <p class="lede">「我们把餐厅先开在网页里，接上真摄像头真话筒就能跑，落地只差一间店。」——这句是全场要让人记住的话，开场说一遍，收尾再说一遍。</p>
+  <p class="meta">商业价值口径：不卖一台设备，输出可复制、可进化的 AI 经营感知能力。</p>
+</div>
+
+<div class="wrap">
+  <section class="sec">
+    <hr class="divider">
+    <div class="eyebrow"><span class="bell" aria-hidden="true">🔔</span>第一部分 · 四段式讲稿</div>
+    <h2>九十秒讲完一件事</h2>
+    <p class="sub">配合演示脚本 V1.1 使用：先讲痛点，再现场演示，最后回到数据。每段口播时长写在标签里。</p>
+  </section>
+</div>
+
+<div class="speech">
+  <div class="inner">
+    <div class="speech-block">
+      <div class="tag">第一段 · 约30秒</div>
+      <h3>开餐厅的人，每天都在「看不见」里亏钱</h3>
+      <p>一家中等规模的餐厅，店长每天要盯的事多到盯不过来：客人催菜没人应，后厨出餐快慢说不清，顾客不满意、悄悄走了，没人知道为什么。厨师越来越难招，人力成本一年比一年高，服务品质忽上忽下——这不是一家店的问题，是全行业的事。</p>
+    </div>
+    <div class="speech-block">
+      <div class="tag">第二段 · 约20秒</div>
+      <h3>装摄像头回看、上智能餐厅、请督导，都堵不住这个洞</h3>
+      <p>装摄像头事后回看？出了事才看，是事后诸葛。上大厂智慧餐厅方案？一台设备几万块，还要专线专人。请督导驻店？管得了一时，管不了天天。</p>
+    </div>
+    <div class="speech-block">
+      <div class="tag">第三段 · 约20秒（接现场演示）</div>
+      <h3>我们把餐厅先开在网页里</h3>
+      <p>接上真摄像头、真话筒就能跑：客人说一句话，工单自动上墙；摄像头看着现场，识别结果实时出。取舍我们也想清楚了——</p>
+      <p class="say">「<b>不卖一台设备</b>，输出可复制、可进化的 AI 经营感知能力。」识别跑在浏览器本地，12.8MB 的模型，<b>断网也能演</b>。</p>
+    </div>
+    <div class="speech-block">
+      <div class="tag">第四段 · 约20秒（收尾）</div>
+      <h3>数据说话，代价也如实说</h3>
+      <p>六类经营意图实测零漏判，171 帧真实街景识别零误报。代价也讲清楚：远处小目标有漏检，真实语料还在积累。下一步只差一件事——找一间真实的餐厅，把它装上。</p>
+    </div>
+  </div>
+</div>
+
+<div class="wrap">
+  <section class="sec">
+    <hr class="divider">
+    <div class="eyebrow"><span class="bell" aria-hidden="true">🔔</span>第二部分 · 五分钟路演六页主线</div>
+    <h2>每页只讲一个结论</h2>
+    <p class="sub">页标题写结论不写分类；最强证据在第四页之前亮出来，不藏最后一页。</p>
+
+    <div class="page-card">
+      <div class="no">第 1 页</div>
+      <h3>给餐厅装一个「听得懂、看得见」的 AI 经营感知底座</h3>
+      <p>一句话立住为谁做什么：为中小餐厅老板，把现场的声音和画面变成能执行的工单和看板。</p>
+      <p class="cue"><b>口播：</b>我们不造机器人，我们让店里已有的摄像头和话筒长出脑子。</p>
+    </div>
+    <div class="page-card">
+      <div class="no">第 2 页</div>
+      <h3>餐厅老板的钱，正在从「看不见的缝隙」里漏走</h3>
+      <p>三痛点开场（厨师短缺、人力成本、品质不稳定），落到真实场景：催菜没人应、差评不知道怎么来的。</p>
+      <p class="cue"><b>口播：</b>问题不在缺数据，在缺一个当场就把事办了的系统。</p>
+    </div>
+    <div class="page-card">
+      <div class="no">第 3 页</div>
+      <h3>一句话上墙：语音变工单，画面变发现</h3>
+      <p>Demo 核心片段：现场说一句「3 号桌催菜」→ 工单自动生成上墙 → 摄像头实时识别 → 断网收尾。打字提交是页面自带的兜底。</p>
+      <p class="cue"><b>衔接：</b>这段就是刚才各位看到的演示，全部跑在这台笔记本上。</p>
+    </div>
+    <div class="page-card">
+      <div class="no">第 4 页</div>
+      <h3>六类意图零漏判，171 帧街景零误报</h3>
+      <p>小闭环证据，用实测数据锚定，不说「我觉得」；合成语料如实标注。</p>
+      <div style="margin-top:12px">
+        <div class="data-row"><span class="label">六类经营意图识别（点单/加点/催菜/投诉/好评/特殊需求）</span><span class="val">零漏判</span></div>
+        <div class="data-row"><span class="label">真实街景逐帧识别（171 帧）</span><span class="val">零误报</span></div>
+        <div class="data-row"><span class="label">识别模型体积，跑在浏览器本地</span><span class="val">12.8MB</span></div>
+        <div class="data-row"><span class="label">断网演示</span><span class="val">可演</span></div>
+      </div>
+    </div>
+    <div class="page-card">
+      <div class="no">第 5 页</div>
+      <h3>从第一版到能现场跑通，我们用了一个月</h3>
+      <p>完整样板间全链路自研：语音识别、画面识别、工单流转、经营看板一体；迭代速度是回答「大厂做了怎么办」的方式——拼速度、拼专注、拼场景深度。</p>
+      <p class="cue"><b>口播：</b>这套东西每周都在长出新能力，因为它生来就是可进化的。</p>
+    </div>
+    <div class="page-card">
+      <div class="no">第 6 页</div>
+      <h3>下一步：找一间真实餐厅，把它装上</h3>
+      <p>落地路径具体：一家店、一套现有摄像头话筒、两周接入；数据回流让底座进化，能力随每一家店变强。</p>
+      <p class="cue"><b>收尾：</b>回到开场那句——我们把餐厅先开在网页里，落地只差一间店。</p>
+    </div>
+  </section>
+
+  <section class="sec">
+    <hr class="divider">
+    <div class="eyebrow"><span class="bell" aria-hidden="true">🔔</span>第三部分 · 上场前自检</div>
+    <h2>三件事，讲完自己查</h2>
+    <div class="check">
+      <p><b>一句话复述检验：</b>听完五分钟，评委要能用一句话向别人复述我们在做什么——「把餐厅开在网页里、接上真摄像头真话筒就能跑的 AI 经营感知底座」。讲稿里每一页都在为这句话服务。</p>
+    </div>
+    <ul class="plain">
+      <li>忌自杀式发言：不说「这只是 demo」「很简单」；不知道的答「这点还需验证」并补已知部分。</li>
+      <li>断网收尾只演摄像头识别和已生成的工单；语音爆点放在断网之前（浏览器语音识别断网不可用）。</li>
+      <li>离线演示包已就位：运行时、模型、示例视频全部本地化，现场不依赖任何外部网络资源。</li>
+      <li>翻车即微笑切预案：74 秒录屏兜底；热点备用；预存文本剪贴板。</li>
+    </ul>
+  </section>
+</div>
+
+<footer>
+  <div class="inner">浦客松参赛展示 · 路演讲稿一页纸 · 2026-12-01 备稿 · 配合《浦客松现场演示脚本 V1.1》使用 · 数据口径见样板间实测记录</div>
+</footer>
+
+</body>
+</html>
