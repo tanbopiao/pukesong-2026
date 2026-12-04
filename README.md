@@ -36,7 +36,7 @@
 | `deploy/deploy_offline_html.py` | `0de1599edd41e2b924ce14a7c89be8ff` |
 | `deploy/upload_mp4.py` | `5f921a4943178ca682fa8a933d5c6629` |
 | `docs/knowledge.md` | `4c002bcb15bac210878993cbe028a444` |
-| `docs/浦客松现场演示脚本V1草稿.md` | `d14e8f2db6f20ab8c7afcd23240ede8f` |
+| `docs/浦客松现场演示脚本V1草稿.md` | `5f80e2abd39b69bb650e8f0b029b0e68` |
 | `ledger/goal.md` | `e8284a6c28311b78d38e6fc34c5c9d8c` |
 | `ledger/progress_log/004990284895b627bb1aac6e1a1832bb7151d6368b7299051fc1fe05ea68b13c.md` | `09f7021e7659652da0b15caf995e4fae` |
 | `ledger/progress_log/04194f2d7e1a8abc0109e2491c956b1065d768fa19fabf4f24aa2d79472154f2.md` | `efeed2d12186ca9e37361085e6147f2a` |
@@ -65,12 +65,12 @@
 | `ledger/progress_log/f4b401852d7f352f3d5e510226f8bf5f9d71e39ff92fc3abab64a66f723f54b9.md` | `13af03ae8244d13cbbea7ac64ec9b653` |
 | `ledger/progress_log/f4eddb64477d137f381c29083803da1d80ec15bdf898239c93a8f6efd08dee8a.md` | `a7f6800ca2bc4a860bde8ab60be4d010` |
 | `materials/浦客松1分钟问答短版.html` | `08a37287561825a7ee2e55ea851d75f0` |
-| `materials/浦客松4分钟扩版路演预案.html` | `b74fd2e78483a6362a496ba5e7567413` |
+| `materials/浦客松4分钟扩版路演预案.html` | `aea9394d941c523ee293dc3100509b2c` |
 | `materials/浦客松QA备战卡.html` | `4fcc6114d41c6531d1b2e03c4d321552` |
 | `materials/浦客松展位一页纸.html` | `c94ccb42a43671c23e03535e1c0fd50f` |
 | `materials/浦客松展位动线.html` | `26165841d016b4d2ff99fc542d3a2572` |
 | `materials/浦客松无人值守对齐方案.html` | `0a3b5f4f2c2c4c1cc448f8a5cb4da0ce` |
-| `materials/浦客松演示脚本与依赖核查.html` | `f2adfbcee1287c836d1617facb0f220b` |
+| `materials/浦客松演示脚本与依赖核查.html` | `cdec9ead00d50ca2de011bbba7a3e690` |
 | `materials/浦客松证据核验页.html` | `a314c0c5715f30a56ed5f156f9ff36b9` |
 | `materials/浦客松路演讲稿一页纸.html` | `a6bf42acc5303744e81d9ed4591e0ef8` |
 | `showroom/vendor/ort.min.js` | `9e36210c09ed15323914805dc92f8c31` |
@@ -79,4 +79,5 @@
 | `showroom/vendor/sample-5s.mp4` | `8cd0e9af15f4baaafe9dfe98ace8b886` |
 | `showroom/vendor/yolov8n.onnx` | `e0c24332484ef3bd4e1d624b4d450e14` |
 | `showroom/神兽餐厅数字样板间.html` | `f6dea37da1d8c4c5f7ccb9f27406b7c6` |
+| `tools/record_showroom.py` | `6fc6e84906beaa3534efba92485540ec` |
 | `video/showroom_demo_final.mp4` | `607f4cd8e99c101b8458090b7e16197d` |
