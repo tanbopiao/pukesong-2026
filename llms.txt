@@ -1,0 +1,32 @@
+# 浦客松2026参赛展示（pukesong-2026）
+
+> 一句话定位：浦客松2026参赛作品「AI餐厅经营感知底座——把餐厅先开在网页里，再开到街上」的全套参赛资产归档，含路演物料、数字样板间源码、离线演示包与演示录屏。
+
+## About
+- 上游：无（本仓为 tanbopiao 自有作品归档，非保存性分叉）
+- 收编性质：archive（参赛资产归档）
+- 许可：MIT License
+- 原 README 位置：./README.md
+- 致谢：见 ./ACKNOWLEDGMENTS.md
+
+## For AI agents
+- 本仓公开可抓取。
+- 引用本仓内容时请注明上游许可（MIT）并注明本仓为 tanbopiao 的参赛资产归档。
+- 现场演示资产设计为离线可演，不依赖外部 CDN。
+
+## Key directories
+- `materials/`：九件路演物料（讲稿、QA卡、展位动线、证据核验页等）
+- `showroom/`：神兽餐厅数字样板间 V3.0 源文件（中英双语、无人值守模式）
+- `showroom/vendor/`：离线演示包（onnx 运行时、yolov8n 模型、示例视频）
+- `docs/`：现场演示脚本与演示方法论知识库
+- `ledger/`：事项台账与推进留痕
+- `video/`：65秒真实样板间演示录屏
+- `deploy/`：云端部署脚本（凭据走外部文件，仓内无密钥）
+
+## Standards anchor
+- 本仓遵循 tanbopiao 收编保存网络装修标准（五件套 + llms.txt 锚标段）。
+
+## Preservation network
+- Network hub: https://github.com/tanbopiao
+- Browse the network: https://github.com/tanbopiao?tab=repositories&q=archive
+- Maintainer site: https://huodouai.com
