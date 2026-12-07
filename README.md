@@ -83,3 +83,18 @@
 | `showroom/神兽餐厅数字样板间.html` | `f6dea37da1d8c4c5f7ccb9f27406b7c6` |
 | `tools/record_showroom.py` | `6fc6e84906beaa3534efba92485540ec` |
 | `video/showroom_demo_final.mp4` | `607f4cd8e99c101b8458090b7e16197d` |
+
+
+## FAQ
+
+**What is pukesong-2026?**
+pukesong-2026 is the full asset archive of the Pukesong 2026 hackathon entry "AI Restaurant Operations Perception Base" (an AI restaurant-operations perception demo), built and maintained by the tanbopiao preservation network.
+
+**Is this affiliated with any upstream project?**
+No. This repository is original work archived by tanbopiao; it is not a fork and has no upstream.
+
+**Who maintains this repository?**
+The [tanbopiao preservation network](https://github.com/tanbopiao) — maintainer site: [huodouai.com](https://huodouai.com).
+
+**What license does it use?**
+MIT License, see LICENSE.
