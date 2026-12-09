@@ -25,6 +25,17 @@
 - 展位一页纸：huodouai.com/ras/booth-a4.html
 - 证据核验页：huodouai.com/ras/evidence.html
 
+## 想亲手跑一遍体系级部署？
+
+一条命令，从官方源装好一个真实开源 AI 应用，并叠加守护与安全基线（约几分钟，无需任何凭据）：
+
+```bash
+git clone https://github.com/tanbopiao/ai-deploy-suite.git && bash ai-deploy-suite/experience.sh dsh
+```
+
+- `dsh` 可换成 `jiuwen`（九问）或 `soduwork`（SoduWork，管理员口令经 stdin 传入）。
+- 实战背书：SoduWork / 九问 / DSH 三个开源项目已端到端部署全绿（2026-12-05 实跑，版本钉死可复现），详见 [ai-deploy-suite 实战验证](https://github.com/tanbopiao/ai-deploy-suite#实战验证)。
+
 ## 纪律
 
 - 本仓为私有存档；对外公开、提交、发布动作候宗源当次令。
