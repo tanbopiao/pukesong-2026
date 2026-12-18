@@ -1,17 +1,18 @@
+import os
 #!/usr/bin/env python3
 # 部署离线版样板间 HTML 到 huodouai.com/ras/showroom.html（改前备份）
 import json, sys, time, gzip, base64, hashlib
-sys.path.insert(0, '/root/workspace/ZONGYUAN-ROOT')
+sys.path.insert(0, os.environ.get("ZY_ROOT", "./zongyuan-root"))
 import urllib3; urllib3.disable_warnings()
 _orig = __import__('requests').Session.request
 __import__('requests').Session.request = lambda self,*a,**kw: (kw.update({'verify': False}) or _orig(self,*a,**kw))
 from tencentcloud.common import credential
 from tencentcloud.tat.v20201028 import tat_client, models
-c = json.load(open('/root/workspace/ZONGYUAN-ROOT/sync/tencent_credentials.local.json'))
+c = json.load(open(os.environ.get("WORKSPACE", ".") + "/ZONGYUAN-ROOT/sync/tencent_credentials.local.json"))
 cli = tat_client.TatClient(credential.Credential(c['secret_id'], c['secret_key']), c['region'])
 INSTANCE = 'lhins-laotwc5e'
 
-HTML = open('/root/workspace/神兽餐厅数字样板间.html','rb').read()
+HTML = open(os.environ.get("WORKSPACE", ".") + "/神兽餐厅数字样板间.html",'rb').read()
 MD5 = hashlib.md5(HTML).hexdigest()
 GZB64 = base64.b64encode(gzip.compress(HTML, 9)).decode()
 CHUNK = 48000
@@ -40,7 +41,7 @@ def run(script, timeout=120):
         out += base64.b64decode(tr.get('Output') or '').decode(errors='replace')
     return status, out[:400]
 
-st, out = run("set -e; D=/www/wwwroot/huodouai.com/ras; [ -f $D/showroom.html ] && cp -a $D/showroom.html $D/showroom.html.bak-$(date +%Y%m%d-%H%M%S); rm -f /tmp/rasoff.b64; echo INIT_OK")
+st, out = run("set -e; D=${WEB_ROOT:-./wwwroot}/ras; [ -f $D/showroom.html ] && cp -a $D/showroom.html $D/showroom.html.bak-$(date +%Y%m%d-%H%M%S); rm -f /tmp/rasoff.b64; echo INIT_OK")
 print('init:', st, out, flush=True)
 if 'INIT_OK' not in out: sys.exit(1)
 for n, ch in enumerate(chunks):
@@ -52,9 +53,9 @@ for n, ch in enumerate(chunks):
 final = f'''set -e
 base64 -d /tmp/rasoff.b64 | gunzip > /tmp/rasoff-new.html
 MD5NEW=$(md5sum /tmp/rasoff-new.html | awk '{{print $1}}')
-mv /tmp/rasoff-new.html /www/wwwroot/huodouai.com/ras/showroom.html
-MD5ON=$(md5sum /www/wwwroot/huodouai.com/ras/showroom.html | awk '{{print $1}}')
-echo "SIZE=$(wc -c < /www/wwwroot/huodouai.com/ras/showroom.html) MD5NEW=$MD5NEW MD5ON=$MD5ON EXPECT={MD5}"
+mv /tmp/rasoff-new.html ${WEB_ROOT:-./wwwroot}/ras/showroom.html
+MD5ON=$(md5sum ${WEB_ROOT:-./wwwroot}/ras/showroom.html | awk '{{print $1}}')
+echo "SIZE=$(wc -c < ${WEB_ROOT:-./wwwroot}/ras/showroom.html) MD5NEW=$MD5NEW MD5ON=$MD5ON EXPECT={MD5}"
 [ "$MD5ON" = "{MD5}" ] && echo DEPLOY_DONE
 rm -f /tmp/rasoff.b64'''
 st, out = run(final, timeout=180)

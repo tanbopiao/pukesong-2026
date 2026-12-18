@@ -1,17 +1,18 @@
+import os
 #!/usr/bin/env python3
 # 分段上传 sample-5s.mp4 到云端 /ras/vendor/（SDK RunCommand 一步式）
 import json, sys, time, base64, hashlib
-sys.path.insert(0, '/root/workspace/ZONGYUAN-ROOT')
+sys.path.insert(0, os.environ.get("ZY_ROOT", "./zongyuan-root"))
 import urllib3; urllib3.disable_warnings()
 _orig = __import__('requests').Session.request
 __import__('requests').Session.request = lambda self,*a,**kw: (kw.update({'verify': False}) or _orig(self,*a,**kw))
 from tencentcloud.common import credential
 from tencentcloud.tat.v20201028 import tat_client, models
-c = json.load(open('/root/workspace/ZONGYUAN-ROOT/sync/tencent_credentials.local.json'))
+c = json.load(open(os.environ.get("WORKSPACE", ".") + "/ZONGYUAN-ROOT/sync/tencent_credentials.local.json"))
 cli = tat_client.TatClient(credential.Credential(c['secret_id'], c['secret_key']), c['region'])
 INSTANCE = 'lhins-laotwc5e'
 
-DATA = open('/root/workspace/.tmp/ras_vendor/sample-5s.mp4','rb').read()
+DATA = open(os.environ.get("WORKSPACE", ".") + "/.tmp/ras_vendor/sample-5s.mp4",'rb').read()
 MD5 = hashlib.md5(DATA).hexdigest()
 B64 = base64.b64encode(DATA).decode()
 CHUNK = 48000
@@ -50,9 +51,9 @@ for n, ch in enumerate(chunks):
         print('chunk fail', n, st, out, flush=True); sys.exit(1)
     if (n+1) % 10 == 0: print(f'{n+1}/{len(chunks)} ok', flush=True)
 final = f'''set -e
-base64 -d /tmp/rasmp4.b64 > /www/wwwroot/huodouai.com/ras/vendor/sample-5s.mp4
-MD5ON=$(md5sum /www/wwwroot/huodouai.com/ras/vendor/sample-5s.mp4 | awk '{{print $1}}')
-echo "SIZE=$(wc -c < /www/wwwroot/huodouai.com/ras/vendor/sample-5s.mp4) MD5ON=$MD5ON EXPECT={MD5}"
+base64 -d /tmp/rasmp4.b64 > ${WEB_ROOT:-./wwwroot}/ras/vendor/sample-5s.mp4
+MD5ON=$(md5sum ${WEB_ROOT:-./wwwroot}/ras/vendor/sample-5s.mp4 | awk '{{print $1}}')
+echo "SIZE=$(wc -c < ${WEB_ROOT:-./wwwroot}/ras/vendor/sample-5s.mp4) MD5ON=$MD5ON EXPECT={MD5}"
 [ "$MD5ON" = "{MD5}" ] && echo MP4_DONE
 rm -f /tmp/rasmp4.b64'''
 st, out = run(final, timeout=180)

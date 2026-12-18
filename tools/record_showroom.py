@@ -1,7 +1,8 @@
+import os
 import time, json
 from playwright.sync_api import sync_playwright
 
-CFT = "/root/workspace/.local/chrome-cft/chrome-linux64/chrome"
+CFT = os.environ.get("CHROME_PATH", "chromium")
 URL = "https://www.huodouai.com/ras/showroom.html"
 OUT_DIR = "/tmp/pkvid"
 LOG = {"t0": None}
@@ -139,6 +140,6 @@ with sync_playwright() as p:
     browser.close()
 
 LOG["video_path"] = str(path)
-with open("/root/workspace/.tmp/pkvid/timing.json", "w") as f:
+with open(os.environ.get("WORKSPACE", ".") + "/.tmp/pkvid/timing.json", "w") as f:
     json.dump(LOG, f, ensure_ascii=False, indent=2)
 print(json.dumps(LOG, ensure_ascii=False, indent=2))
