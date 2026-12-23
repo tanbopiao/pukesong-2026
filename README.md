@@ -122,3 +122,12 @@ MIT License, see LICENSE.
 
 - Email: [195162494@qq.com](mailto:195162494@qq.com)
 - Website / 官网: [huodouai.com](https://www.huodouai.com)
+
+## Agent 一键接入
+
+```bash
+# 归档仓：materials/ 为九件路演物料；文件清单（md5）见 README 对应节
+```
+
+- 自装手册：[docs/agent-setup.md](docs/agent-setup.md)
+- 技能卡：[SKILL.md](SKILL.md)
